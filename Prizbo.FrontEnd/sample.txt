@@ -1,0 +1,3 @@
+Please place future Front-End Static pages here along with asserts.
+This folder is only meant for this core purpose.
+This will also be source of oracle/benchmark if/when needed to review Web App
