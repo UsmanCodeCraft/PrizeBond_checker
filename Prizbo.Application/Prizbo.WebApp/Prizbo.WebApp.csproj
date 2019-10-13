@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="9.0.0" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="8.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
+    <PackageReference Include="NetCore.AutoRegisterDi" Version="1.1.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.2" />
+    <PackageReference Include="SyrianBallaS.AutoMapper.Extensions.Microsoft.DependencyInjection.Signed" Version="3.2.0" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\Prizbo.Data\Prizbo.Data.csproj" />
+    <ProjectReference Include="..\Prizbo.Mappers\Prizbo.Mappers.csproj" />
+    <ProjectReference Include="..\Prizbo.Model.Validations\Prizbo.Models.Validations.csproj" />
+    <ProjectReference Include="..\Prizbo.Models\Prizbo.Models.csproj" />
+    <ProjectReference Include="..\Prizbo.Services\Prizbo.Services.csproj" />
+  </ItemGroup>
+
+</Project>
