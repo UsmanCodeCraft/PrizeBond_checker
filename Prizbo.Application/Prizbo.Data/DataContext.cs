@@ -18,18 +18,27 @@ namespace Prizbo.Data
         {
 
         }
-        public DbSet<UserTask> UserTask { get; set; }
+        public DbSet<City> Cities { get; set; }
+        public DbSet<Denomination> Denominations { get; set; }
+        public DbSet<PrizeBond> PrizeBonds { get; set; }
+        public DbSet<PrizeBondDrawResult> PrizeBondDrawResults { get; set; }
+        public DbSet<Schedule> Schedules { get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             //base.OnConfiguring(optionsBuilder);
-            var connection = @"Server=.;Database=ToDo;Trusted_Connection=True;ConnectRetryCount=0";
+            var connection = @"Server=.;Database=PrizboPK;Trusted_Connection=True;ConnectRetryCount=0";
             optionsBuilder.UseSqlServer(connection);
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             //modelBuilder.ApplyAllConfigurations();
             base.OnModelCreating(modelBuilder);
-            new UserTaskMap(modelBuilder.Entity<UserTask>());
+            new CityMap(modelBuilder.Entity<City>());
+            new DenominationMap(modelBuilder.Entity<Denomination>());
+            new PrizeBondDrawResultMapping(modelBuilder.Entity<PrizeBondDrawResult>());
+            new PrizeBondMap(modelBuilder.Entity<PrizeBond>());
+            new ScheduleMapping(modelBuilder.Entity<Schedule>());
         }
     }
 }

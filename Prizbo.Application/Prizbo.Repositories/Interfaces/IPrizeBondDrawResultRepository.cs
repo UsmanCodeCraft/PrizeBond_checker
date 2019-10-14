@@ -3,7 +3,7 @@ using Prizbo.Repositories;
 
 namespace Prizbo.Repositories
 {
-    public interface IUserTaskRepository : IGenericRepository<UserTask>
+    public interface IPrizeBondDrawResultRepository : IGenericRepository<PrizeBondDrawResult>
     {
     }
 }

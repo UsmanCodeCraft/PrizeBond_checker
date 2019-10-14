@@ -4,12 +4,11 @@ using Prizbo.Models;
 
 namespace Prizbo.Mappers.Profiles
 {
-    public class UserTaskProfile : Profile
+    public class CityProfile : Profile
     {
-        public UserTaskProfile()
+        public CityProfile()
         {
-            CreateMap<UserTask, UserTaskModel>().ReverseMap();
-            //CreateMap<UserTaskModel, UserTask>();
+            CreateMap<City, CityModel>().ReverseMap();
         }
     }
 }

@@ -1,0 +1,13 @@
+﻿namespace Prizbo.Models
+{
+    public class DenominationModel : KeyedModel<int>
+    {
+        public int Value { get; set; }
+        public int FirstPrize { get; set; }
+        public int SecondPrize { get; set; }
+        public int ThirdPrize { get; set; }
+        public int FirstPrizeCount { get; set; }
+        public int SecondPrizeCount { get; set; }
+        public int ThirdPrizeCount { get; set; }
+    }
+}
