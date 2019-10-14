@@ -17,6 +17,7 @@ namespace Prizbo.Data.Maps
             builder.Property(t => t.FirstPrizeCount).HasColumnName("FirstPrizeCount");
             builder.Property(t => t.SecondPrizeCount).HasColumnName("SecondPrizeCount");
             builder.Property(t => t.ThirdPrizeCount).HasColumnName("ThirdPrizeCount");
+            builder.Property(t => t.Name).HasColumnName("Name");
         }
     }
 }

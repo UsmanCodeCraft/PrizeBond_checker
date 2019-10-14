@@ -9,5 +9,6 @@
         public int FirstPrizeCount { get; set; }
         public int SecondPrizeCount { get; set; }
         public int ThirdPrizeCount { get; set; }
+        public string Name { get; set; }
     }
 }

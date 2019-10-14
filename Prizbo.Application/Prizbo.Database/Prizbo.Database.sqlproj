@@ -60,13 +60,22 @@
     <Folder Include="dbo\" />
     <Folder Include="dbo\Tables\" />
     <Folder Include="dbo\User Defined Types\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="scripts" />
+    <Folder Include="scripts\post-deployment" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="dbo\Tables\Schedule.sql" />
-    <Build Include="dbo\Tables\PrizeBondDrawResult.sql" />
-    <Build Include="dbo\Tables\PrizeBond.sql" />
-    <Build Include="dbo\Tables\Denomination.sql" />
-    <Build Include="dbo\Tables\City.sql" />
     <Build Include="dbo\User Defined Types\IntegerListTableType.sql" />
+    <Build Include="dbo\Tables\Schedules.sql" />
+    <Build Include="dbo\Tables\PrizeBonds.sql" />
+    <Build Include="dbo\Tables\PrizeBondDrawResults.sql" />
+    <Build Include="dbo\Tables\Denominations.sql" />
+    <Build Include="dbo\Tables\Cities.sql" />
+    <Build Include="dbo\Stored Procedures\Prizbo_AddDrawResult.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="scripts\post-deployment\Data-Cities.sql" />
+    <None Include="scripts\post-deployment\Data-Denominations.sql" />
+    <None Include="scripts\post-deployment\Data-Schedules.sql" />
   </ItemGroup>
 </Project>
