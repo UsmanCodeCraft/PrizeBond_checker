@@ -8,7 +8,8 @@ namespace Prizbo.Mappers.Profiles
     {
         public PrizeBondDrawResultProfile()
         {
-            CreateMap<PrizeBondDrawResult, PrizeBondDrawResultModel>().ReverseMap();
+            CreateMap<PrizeBondDrawResult, PrizeBondDrawResultModel>();
+            CreateMap<PrizeBondDrawResultModel, PrizeBondDrawResult>();
         }
     }
 

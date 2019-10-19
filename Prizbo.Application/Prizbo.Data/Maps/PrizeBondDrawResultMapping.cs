@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Prizbo.Entities;
+
 namespace Prizbo.Data.Maps
 {
     public class PrizeBondDrawResultMapping: KeyedEntityBaseMap<PrizeBondDrawResult, int>
@@ -12,8 +13,16 @@ namespace Prizbo.Data.Maps
 
             // Column Mappings
             builder.Property(t => t.PrizeBondID).HasColumnName("PrizeBondID");
+
             builder.Property(t => t.PrizeBondNumber).HasColumnName("PrizeBondNumber");
+
             builder.Property(t => t.RewardType).HasColumnName("RewardType");
+
+            // Relationship Mapping
+            builder.HasOne(s => s.PrizeBond)
+                .WithMany(s => s.DrawResults)
+                .HasPrincipalKey(s=>s.Id)
+                .HasForeignKey(s => s.PrizeBondID);
         }
     }
 }

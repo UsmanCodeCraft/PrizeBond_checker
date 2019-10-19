@@ -27,6 +27,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prizbo.Services.UnitTests",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prizbo.WebApp", "Prizbo.WebApp\Prizbo.WebApp.csproj", "{36072616-6CAC-40CA-A28C-D9410106818F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Prizbo.Services.MSTests", "Prizbo.Services.MSTests\Prizbo.Services.MSTests.csproj", "{3248081E-0839-4686-B956-7EC2848E8396}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,10 @@ Global
 		{36072616-6CAC-40CA-A28C-D9410106818F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{36072616-6CAC-40CA-A28C-D9410106818F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{36072616-6CAC-40CA-A28C-D9410106818F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3248081E-0839-4686-B956-7EC2848E8396}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3248081E-0839-4686-B956-7EC2848E8396}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3248081E-0839-4686-B956-7EC2848E8396}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3248081E-0839-4686-B956-7EC2848E8396}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

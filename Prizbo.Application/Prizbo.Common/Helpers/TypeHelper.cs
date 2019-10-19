@@ -10,6 +10,7 @@ namespace Prizbo.Common
         private static MethodInfo containsMethod = typeof(string).GetMethod("Contains");
         private static MethodInfo startsWithMethod = typeof(string).GetMethod("StartsWith", new Type[] { typeof(string) });
         private static MethodInfo endsWithMethod = typeof(string).GetMethod("EndsWith", new Type[] { typeof(string) });
+
         /// <summary>
         /// Return correct property name by doing a case insensitive match
         /// return null if property is not part of the type
@@ -22,6 +23,7 @@ namespace Prizbo.Common
             var propertyInfo = MapToValidProperty<T>(propertyName);
             return propertyInfo != null ? propertyInfo.Name : null;
         }
+
         /// <summary>
         /// Return matching property info
         /// </summary>
@@ -34,6 +36,7 @@ namespace Prizbo.Common
             var propertyInfo = Array.Find(propertInfos, pf => pf.Name.Equals(propertyName, StringComparison.InvariantCultureIgnoreCase));
             return propertyInfo;
         }
+
         public static Expression MakePredicate(ParameterExpression expression, string fieldName, FilterOperators operation, object value)
         {
             MemberExpression member = Expression.Property(expression, fieldName);

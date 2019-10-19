@@ -1,8 +1,200 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@*@{
+        ViewData["Title"] = "Home Page";
+    }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <div class="text-center">
+        <h1 class="display-4">Welcome</h1>
+        <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    </div>*@
+<div class="col-12 col-lg-7 mx-auto">
+    <h1 class="mt-0 mb-10 fs-24 fs-lg-30 fw-bold font-caps text-left text-md-center">Prize Bond Results</h1>
+    <p class="text-left text-md-center mb-40 w-md-75p mx-auto">Last Prize Bond Draw was held on <span>16 August 2019</span> for Rs. <span>200</span> and Rs. <span>25,000</span> in <span>Hyderabad</span> and <span>Lahore</span></p>
+    <form action="" class="d-block d-md-flex mb-30 mb-lg-60">
+        <div class="dropdown w-100 mb-3 mr-md-10">
+            <a class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+                Select Prize Bond
+            </a>
+            <div class="dropdown-menu rounded-bottom w-100" aria-labelledby="dropdownMenuLink">
+                <a class="dropdown-item" href="#">Rs. 100</a>
+                <a class="dropdown-item" href="#">Rs. 200</a>
+                <a class="dropdown-item" href="#">Rs. 750</a>
+                <a class="dropdown-item" href="#">Rs. 1,500</a>
+                <a class="dropdown-item" href="#">Rs. 7,500</a>
+                <a class="dropdown-item" href="#">Rs. 15,000</a>
+                <a class="dropdown-item" href="#">Rs. 25,000</a>
+                <a class="dropdown-item" href="#">Rs. 40,000</a>
+                <a class="dropdown-item" href="#">Rs. 40,000 premium</a>
+            </div>
+        </div>
+        <div class="dropdown w-100 mb-3 ml-md-10">
+            <a class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+                All Draws
+            </a>
+            <div class="dropdown-menu rounded-bottom w-100" aria-labelledby="dropdownMenuLink">
+                <h6 class="dropdown-header font-caps">New</h6>
+                <a class="dropdown-item" href="#">
+                    <span class="row">
+                        <span class="col-4">Draw 61</span>
+                        <span class="col-8">15 December 2019</span>
+                    </span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header font-caps">Prevous</h6>
+                <a class="dropdown-item" href="#">
+                    <span class="row">
+                        <span class="col-4">Draw 60</span>
+                        <span class="col-8">2 August 2019</span>
+                    </span>
+                </a>
+                <a class="dropdown-item" href="#">
+                    <span class="row">
+                        <span class="col-4">Draw 59</span>
+                        <span class="col-8">15 July 2019</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </form>
+    <div class="row">
+        <div class="col-12 col-md-7 mx-auto mb-40 mb-lg-60">
+            <ul class="nav nav-tabs custom-pill-radio select-single">
+                <li class="nav-item pill-group" data-class="single">
+                    <label class="pill-label font-caps fs-18 active" data-toggle="tab" href="#tab-single">Single</label>
+                </li>
+                <li class="nav-item pill-group" data-class="multiple">
+                    <label class="pill-label font-caps fs-18" data-toggle="tab" href="#tab-multiple">Multiple</label>
+                </li>
+                <li class="nav-item pill-group" data-class="series">
+                    <label class="pill-label font-caps fs-18" data-toggle="tab" href="#tab-series">Series</label>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="col-12">
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="tab-single">
+            <div class="row">
+                <div class="col-12 col-lg-7 mx-auto">
+                    <div class="row">
+                        <div class="col-6 col-md-3 px-1 mx-auto mb-60">
+                            <div class="d-flex mb-3">
+                                <div class="position-relative">
+                                    <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
+                                    <input type="text" maxlength="6" placeholder="123456" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold">
+                                </div>
+                                <div class="position-relative">
+                                    <button class="position-absolute btn btn-link btn-refresh p-0 ml-3">
+                                        <img src="./images/refresh.svg" height="25">
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <img src="./images/arrow.svg" width="60" class="d-block mx-auto">
+                                <span class="text-center text-lgray position-relative d-inline-block lh-3" style="top:-.25rem;right:-5.5rem;">Enter Your<br />Prize Bond Number</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h3 class="fs-30 fw-bold mb-10">Sorry!</h3>
+                    <p class="m-0">Your Prize Bond number Not Matched.</p>
+                    <p class="m-0">Best of luck for next time.</p>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="tab-multiple">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-6 col-md-3 col-lg-2 mb-3">
+                            <div class="mb-3">
+                                <div class="position-relative">
+                                    <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
+                                    <input type="text" maxlength="6" placeholder="123456" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold">
+                                </div>
+                            </div>
+                            <div class="text-center d-none d-md-block">
+                                <img src="./images/arrow.svg" width="60" class="d-block mx-auto">
+                                <span class="text-center text-lgray position-relative d-inline-block lh-3" style="top:-.25rem;right:-5.5rem;">Enter Your<br />Prize Bond Number</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2 mb-3">
+                            <div class="mb-3">
+                                <div class="position-relative">
+                                    <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
+                                    <input type="text" maxlength="6" placeholder="123456" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-auto text-center mb-3">
+                            <button class="btn btn-primary btn-circle">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-60">
+                <div class="col-12 col-md-5 text-center text-md-left">
+                    <h3 class="fs-30 fw-bold">Sorry!</h3>
+                    <p class="px-5 px-md-0">2 main se koi b nahe Match Hua. Please plus ka button dubaiye aur Next Bond Number Enter Kare.</p>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="tab-series">
+            <div class="row">
+                <div class="col-12 col-md-8 col-lg-6 mx-auto">
+                    <div class="row">
+                        <div class="col-5 col-md-4 mx-auto mb-3">
+                            <div class="mb-3">
+                                <div class="position-relative">
+                                    <input type="text" maxlength="6" placeholder="123456" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center">
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <img src="./images/arrow.svg" width="60" class="d-block mx-auto">
+                                <span class="text-center text-lgray position-relative d-inline-block lh-3" style="top:-.25rem;right:-5.5rem;">Enter Your<br />Prize Bond Number</span>
+                            </div>
+                        </div>
+                        <div class="col px-2 px-md-4">
+                            <hr class="horizontal-divider">
+                        </div>
+                        <div class="col-5 col-md-4 mx-auto mb-3">
+                            <div class="mb-3">
+                                <div class="position-relative">
+                                    <input type="text" maxlength="6" placeholder="123456" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-auto mx-auto">
+                            <button class="btn btn-primary btn-circle">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-60">
+                <div class="col-12 col-md-5 text-center text-md-left">
+                    <h3 class="fs-30 fw-bold mb-10">Sorry!</h3>
+                    <p class="px-5 px-md-0">2 series main se koi b nahe Match Hua. Please plus ka button dubaiye aur Next Bond Number Enter Kare.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mx-auto">
+            <div class="text-center mt-50">
+                <div class="mt-50 d-flex">
+                    <a href="#" class="btn btn-outline-dark btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                    <a href="#" class="btn btn-outline-dark btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

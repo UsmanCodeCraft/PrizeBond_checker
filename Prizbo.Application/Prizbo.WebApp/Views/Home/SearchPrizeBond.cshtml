@@ -1,0 +1,59 @@
+﻿@model IEnumerable<PrizeBondResultVM>
+
+<div class="row mt-60">
+    <div class="col-12">
+        <h3 class="fs-30 fw-bold">Congratulations!</h3>
+        <p>Aap ka bond number match ho gaya hai.</p>
+        <div class="table-responsive">
+            <table class="table-responsive">
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.PrizeBondNumber)
+                        </th>
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.PrizeBondPosition)
+                        </th>
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.PrizeBondRewardAmount)
+                        </th>
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.DrawLocation)
+                        </th>
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.DrawNumber)
+                        </th>
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.DrawDate)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td scope="row">
+                                @Html.DisplayFor(modelItem => item.PrizeBondNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PrizeBondPosition.OrdinalToString())
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PrizeBondRewardAmount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DrawLocation)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DrawNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DrawDate)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

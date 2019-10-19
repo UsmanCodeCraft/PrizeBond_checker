@@ -11,6 +11,7 @@
     <PackageReference Include="FluentValidation.AspNetCore" Version="8.5.0" />
     <PackageReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.3" />
     <PackageReference Include="NetCore.AutoRegisterDi" Version="1.1.0" />
     <PackageReference Include="Newtonsoft.Json" Version="12.0.2" />
     <PackageReference Include="SyrianBallaS.AutoMapper.Extensions.Microsoft.DependencyInjection.Signed" Version="3.2.0" />
@@ -18,6 +19,7 @@
 
 
   <ItemGroup>
+    <ProjectReference Include="..\Prizbo.Common\Prizbo.Common.csproj" />
     <ProjectReference Include="..\Prizbo.Data\Prizbo.Data.csproj" />
     <ProjectReference Include="..\Prizbo.Mappers\Prizbo.Mappers.csproj" />
     <ProjectReference Include="..\Prizbo.Model.Validations\Prizbo.Models.Validations.csproj" />
