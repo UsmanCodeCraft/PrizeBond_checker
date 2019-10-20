@@ -1,11 +1,14 @@
-﻿@model  PrizeBond 
+﻿@model IndexPageVM
+@{
+    var firstRecord = Model.LastPrizeBondDenominationDraws.FirstOrDefault();
+}
 <div class="col-12 col-lg-7 mx-auto">
     <h1 class="mt-0 mb-10 fs-24 fs-lg-30 fw-bold font-caps text-left text-md-center">Prize Bond Results</h1>
     <p class="text-left text-md-center mb-40 w-md-75p mx-auto">Last Prize Bond Draw was held on <span>16 August 2019</span> for Rs. <span>200</span> and Rs. <span>25,000</span> in <span>Hyderabad</span> and <span>Lahore</span></p>
     <form action="" class="d-block d-md-flex mb-30 mb-lg-60">
         <div class="dropdown w-100 mb-3 mr-md-10">
-            <a id="pbType" data-value="Rs. @Model.Denomination.Value" data-show-value="@Model.DenominationID" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
-                Rs. @Model.Denomination.Value
+            <a id="pbType" data-show-value="Rs. @Model.LastPrizeBond.Denomination.Value" data-value="@Model.LastPrizeBond.DenominationID" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+                Rs. @Model.LastPrizeBond.Denomination.Value
             </a>
             <div class="dropdown-menu rounded-bottom w-100" aria-labelledby="dropdownMenuLink">
                 <a class="dropdown-item pdType" data-value="Rs. 100" data-show-value="1" href="#">Rs. 100</a>
@@ -20,20 +23,48 @@
             </div>
         </div>
         <div id="pbDrawsDDL" class="dropdown w-100 mb-3 ml-md-10">
-            <a id="pbDrawsDDLItem" data-value="Draw @Model.DrawNumber - @Model.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@Model.DrawNumber" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
-                Draw @Model.DrawNumber - @Model.DrawDate.ToString("dd MMMM yyyy")
+            <partial name="DenominationDraws" model="Model.LastPrizeBondDenominationDraws" optional="false" />
+            @*<a id="pbDrawsDDLItem" data-value="Draw @Model.LastPrizeBond.DrawNumber - @Model.LastPrizeBond.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@Model.LastPrizeBond.DrawNumber" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+                Draw @Model.LastPrizeBond.DrawNumber - @Model.LastPrizeBond.DrawDate.ToString("dd MMMM yyyy")
             </a>
             <div class="dropdown-menu rounded-bottom w-100" aria-labelledby="dropdownMenuLink">
-                <div class="dropdown-divider"></div>
+                @if (firstRecord != null)
+                {
+                    <h6 class="dropdown-header font-caps">New</h6>
+                    <a class="dropdown-item pbDrawListItem" data-value="Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@firstRecord.DrawNumber" href="#">
+                        <span class="row">
+                            <span class="col-4">Draw @firstRecord.DrawNumber</span>
+                            <span class="col-8">@firstRecord.DrawDate.ToString("dd MMMM yyyy")</span>
+                        </span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                }
+
+                @foreach (var item in Model.LastPrizeBondDenominationDraws.Skip(1))
+                {
+                    <h6 class="dropdown-header font-caps">Previous</h6>
+                    <a class="dropdown-item pbDrawListItem" data-value="Draw @item.DrawNumber - @item.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@item.DrawNumber" href="#">
+                        <span class="row">
+                            <span class="col-4">Draw @item.DrawNumber</span>
+                            <span class="col-8">@item.DrawDate.ToString("dd MMMM yyyy")</span>
+                        </span>
+                    </a>
+                }
+
+                @if (Model.LastPrizeBondDenominationDraws.Count() > 1)
+                {
+                    <div class="dropdown-divider"></div>
+                }
+
                 <a class="dropdown-item pbDrawListItem" data-value="Last 6 years" data-show-value="0" href="#">
                     <span class="row">
                         <span class="col-4">Last 6 years</span>
                         <span class="col-8"></span>
                     </span>
                 </a>
-            </div>
-         </div>
-</form>
+            </div>*@
+        </div>
+    </form>
     <div class="row">
         <div class="col-12 col-md-7 mx-auto mb-40 mb-lg-60">
             <ul id="pbSearchOptions" class="nav nav-tabs custom-pill-radio select-single">

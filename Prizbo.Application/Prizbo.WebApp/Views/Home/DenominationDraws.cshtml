@@ -2,9 +2,18 @@
 @{
     var firstRecord = Model.FirstOrDefault();
 }
-<a id="pbDrawsDDLItem" data-value="Last 6 years" data-show-value="0" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
-    Last 6 years
-</a>
+@if (firstRecord != null)
+{
+    <a id="pbDrawsDDLItem" data-show-value="Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")" data-value="@firstRecord.DrawNumber" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+        Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")
+    </a>
+}
+else
+{
+    <a id="pbDrawsDDLItem" data-show-value="Last 6 years" data-value="0" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+        Last 6 years
+    </a>
+}
 <div class="dropdown-menu rounded-bottom w-100" aria-labelledby="dropdownMenuLink">
     @if (firstRecord != null)
     {

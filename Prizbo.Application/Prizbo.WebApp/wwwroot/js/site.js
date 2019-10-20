@@ -71,9 +71,9 @@ $(function () {
         const _ = this;
         const showValue = $(_).data("show-value"),
             value = $(_).data("value");
-        // debugger;
         $("#pbType").html(value);
         $("#pbType").attr("data-value", showValue);
+        $("#pbType").attr("data-show-value", value);
 
         $.ajax({
             method: "GET",
@@ -84,7 +84,6 @@ $(function () {
                 subscribePBInfo();
             },
             error: function (data) {
-                debugger;
             }
         });
     });
@@ -96,7 +95,6 @@ $(function () {
         // Create new subscriptions
         $(".pbDrawListItem").click(function () {
             const _ = this;
-            // debugger;
             const showValue = $(_).data("show-value"),
                 value = $(_).data("value");
             $("#pbDrawsDDLItem").html(value);
@@ -104,7 +102,6 @@ $(function () {
         });
 
     }
-
 
     window.scroll(0, 0);
 });
@@ -153,7 +150,6 @@ function searchForSinglePB() {
         alert("Invalid data");
         return;
     }
-
     const url = "/Home/SearchPrizeBond",
         data = {
             DenominationID: $("#pbType").attr("data-value"),
@@ -169,7 +165,7 @@ function searchForSinglePB() {
             $("#pbSingleDrawResult").append(result);
 
             $('html, body').animate({
-                scrollTop: $("#pbSearchResult").offset().top
+                scrollTop: $("#pbSingleDrawResult").offset().top
             }, 500, 'linear');
         },
         function (error) {
@@ -209,7 +205,7 @@ function searchForMultiplePB() {
             $("#pbMultipleDrawResult").append(result);
 
             $('html, body').animate({
-                scrollTop: $("#pbSearchResult").offset().top
+                scrollTop: $("#pbMultipleDrawResult").offset().top
             }, 500, 'linear');
         },
         function (error) {
@@ -249,7 +245,7 @@ function searchForSeriesPB() {
             $("#pbSeriesDrawResult").append(result);
 
             $('html, body').animate({
-                scrollTop: $("#pbSearchResult").offset().top
+                scrollTop: $("#pbSeriesDrawResult").offset().top
             }, 500, 'linear');
         },
         function (error) {

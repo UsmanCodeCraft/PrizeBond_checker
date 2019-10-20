@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Prizbo.Common;
 using Prizbo.Services;
 using Prizbo.WebApp.Models;
 
@@ -32,7 +27,15 @@ namespace Prizbo.WebApp.Controllers
         [ResponseCache(Duration = 999999999, Location = ResponseCacheLocation.Any, NoStore = false)]
         public async Task<IActionResult> Index()
         {
-            var data = await PrizeBondManager.GetLastPrizeBondAsync();
+            var lastPrizeBond = await PrizeBondManager.GetLastPrizeBondAsync();
+            var lastPrizeBondDenominations = await DenominationManager.GetDominationDraws(lastPrizeBond.DenominationID);
+
+            var data = new IndexPageVM
+            {
+                LastPrizeBond = lastPrizeBond,
+                LastPrizeBondDenominationDraws = lastPrizeBondDenominations
+            };
+
             return View(data);
         }
 
