@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
+using Prizbo.Entities;
 using Prizbo.Repositories;
 
 namespace Prizbo.Services
@@ -14,7 +15,7 @@ namespace Prizbo.Services
             DenominationRepository = repository;
         }
 
-        public async Task<IEnumerable<int>> GetDominationDraws(int denominationID)
+        public async Task<IEnumerable<PrizeBond>> GetDominationDraws(int denominationID)
         {
             return await DenominationRepository.GetDominationDraws(denominationID);
         }

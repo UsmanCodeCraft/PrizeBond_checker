@@ -13,12 +13,13 @@ namespace Prizbo.Repositories
 
         }
 
-        public async Task<IEnumerable<int>> GetDominationDraws(int denominationID)
+        public async Task<IEnumerable<PrizeBond>> GetDominationDraws(int denominationID)
         {
             IQueryable<PrizeBond> query = this.context.Set<PrizeBond>();
             query = query.Where(s => s.DenominationID == denominationID);
+            query = query.OrderByDescending(s => s.DrawDate);
 
-            return (await query.ToListAsync()).Select(s => s.DrawNumber);
+            return await query.ToListAsync();
         }
     }
 }

@@ -73,6 +73,7 @@
     <Build Include="dbo\Tables\Cities.sql" />
     <Build Include="dbo\Stored Procedures\Prizbo_AddDrawResult.sql" />
     <Build Include="dbo\Stored Procedures\Prizbo_Search.sql" />
+    <Build Include="dbo\User Defined Types\StringListTableType.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="scripts\post-deployment\Data-Cities.sql" />

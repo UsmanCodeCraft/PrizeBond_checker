@@ -3,16 +3,30 @@
 -- Create date: 10-19-2019
 -- Description:	Search Prize Bond
 -- =============================================
-CREATE PROCEDURE Prizbo_Search
+CREATE PROCEDURE [dbo].[Prizbo_Search]
 	-- Add the parameters for the stored procedure here
-	@DominationID INT,
-	@PrizeBondNumbers IntegerListTableType READONLY,
+	@DenominationID INT,
+	@PrizeBondNumbers StringListTableType READONLY,
 	@DrawNumber INT = 0
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
+
+	CREATE TABLE #PastSixYears(
+			Year INT
+	);
+
+	IF (@DrawNumber = 0)
+	BEGIN
+		INSERT INTO #PastSixYears SELECT (year(GETDATE()));
+		INSERT INTO #PastSixYears SELECT (year(GETDATE()) - 1);
+		INSERT INTO #PastSixYears SELECT (year(GETDATE()) - 2);
+		INSERT INTO #PastSixYears SELECT (year(GETDATE()) - 3);
+		INSERT INTO #PastSixYears SELECT (year(GETDATE()) - 4);
+		INSERT INTO #PastSixYears SELECT (year(GETDATE()) - 5);
+	END
 
     -- Insert statements for procedure here
 	SELECT
@@ -35,6 +49,14 @@ BEGIN
 		dbo.Denominations d
 			ON pb.DenominationID = d.ID
 	WHERE
-		@DrawNumber > 0 
-		AND pb.DrawNumber =  @DrawNumber		
+		(
+			(@DrawNumber > 0 AND pb.DrawNumber =  @DrawNumber) 
+			OR
+			(pb.DrawNumber IN (SELECT DrawNumber FROM PrizeBonds WHERE DenominationID = @DenominationID AND DATEPART(yy, DrawDate) IN (SELECT Year FROM #PastSixYears )))
+		)
+		AND pb.DenominationID = @DenominationID
+	ORDER BY
+		pbdr.RewardType;
+
+	IF OBJECT_ID('tempdb..#PastSixYears') IS NOT NULL DROP TABLE #PastSixYears
 END

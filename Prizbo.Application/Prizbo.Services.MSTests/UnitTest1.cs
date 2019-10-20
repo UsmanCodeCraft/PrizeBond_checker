@@ -53,7 +53,7 @@ namespace Prizbo.Services.MSTests
                 var mapper = new Mock<IMapper>();
                 var repository = new PrizeBondDrawResultRepository(context);
                 var manager = new PrizeBondDrawResultManager(repository, mapper.Object);
-                var obj = await manager.SearchPrizeBondAsync(6, 80 ,new List<int>() { 1694, 1689, 1693 });
+                var obj = await manager.SearchPrizeBondAsync(6, 80 ,new List<string>() { "1694", "1689", "1693" });
                 Assert.IsTrue(obj != null);
             }
             catch (Exception ex)

@@ -14,7 +14,7 @@ namespace Prizbo.Data.Maps
             // Column Mappings
             builder.Property(t => t.PrizeBondID).HasColumnName("PrizeBondID");
 
-            builder.Property(t => t.PrizeBondNumber).HasColumnName("PrizeBondNumber");
+            builder.Property(t => t.PrizeBondNumber).HasColumnName("PrizeBondNumber").HasMaxLength(6);
 
             builder.Property(t => t.RewardType).HasColumnName("RewardType");
 

@@ -16,11 +16,11 @@ namespace PrizeBondReader
         {
             // Create a data table object from list of secondWinnerList
             // (as a data table of User-Defined Table Type IntegerListTableType - see SQL Server)
-            var secondWinnerList = DataTableHelper.CreateIntegerListTable(prizeBond.SecondWinnderBondNumbers);
+            var secondWinnerList = DataTableHelper.CreateStringListTable(prizeBond.SecondWinnderBondNumbers);
 
             // Create a data table object from list of thirdWinnerBondNumbers
-            // (as a data table of User-Defined Table Type IntegerListTableType - see Sql Server)
-            var thirdWinnerBondNumbers = DataTableHelper.CreateIntegerListTable(prizeBond.ThirdWinnerBondNumbers);
+            // (as a data table of User-Defined Table Type StringListTableType - see Sql Server)
+            var thirdWinnerBondNumbers = DataTableHelper.CreateStringListTable(prizeBond.ThirdWinnerBondNumbers);
 
             SqlParameter[] parms = new SqlParameter[10];
 
@@ -37,12 +37,12 @@ namespace PrizeBondReader
             parms[5] = new SqlParameter("@FirstWinnerBondPrize", SqlDbType.Int);
             parms[5].Value = prizeBond.FirstWinnerBondPrize;
             parms[6] = new SqlParameter("@SecondWinnderBondNumbers", SqlDbType.Structured);
-            parms[6].TypeName = "IntegerListTableType";
+            parms[6].TypeName = "StringListTableType";
             parms[6].Value = secondWinnerList;
             parms[7] = new SqlParameter("@SecondWinnerBondPrize", SqlDbType.Int);
             parms[7].Value = prizeBond.SecondWinnerBondPrize;
             parms[8] = new SqlParameter("@ThirdWinnerBondNumbers", SqlDbType.Structured);
-            parms[8].TypeName = "IntegerListTableType";
+            parms[8].TypeName = "StringListTableType";
             parms[8].Value = thirdWinnerBondNumbers;
             parms[9] = new SqlParameter("@ThirdWinnerBondPrize", SqlDbType.Int);
             parms[9].Value = prizeBond.ThirdWinnerBondPrize;

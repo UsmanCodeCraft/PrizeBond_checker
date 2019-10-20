@@ -16,7 +16,7 @@ namespace Prizbo.Services
             PrizeBondDrawResultRepository = repository;
         }
 
-        public async Task<IEnumerable<PrizeBondResult>> SearchPrizeBondAsync(int denominationID, int drawNumber, IEnumerable<int> prizeBondNumbers)
+        public async Task<IEnumerable<PrizeBondResult>> SearchPrizeBondAsync(int denominationID, int drawNumber, IEnumerable<string> prizeBondNumbers)
         {
             return await PrizeBondDrawResultRepository.SearchPrizeBondAsync(denominationID, drawNumber, prizeBondNumbers);
         }

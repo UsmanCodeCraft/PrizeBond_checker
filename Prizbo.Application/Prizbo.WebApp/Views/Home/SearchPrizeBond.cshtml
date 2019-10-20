@@ -1,59 +1,92 @@
-﻿@model IEnumerable<PrizeBondResultVM>
+﻿@model IEnumerable<PrizeBondResult>
 
-<div class="row mt-60">
-    <div class="col-12">
-        <h3 class="fs-30 fw-bold">Congratulations!</h3>
-        <p>Aap ka bond number match ho gaya hai.</p>
-        <div class="table-responsive">
-            <table class="table-responsive">
-                <thead>
-                    <tr>
-                        <th scope="col">
-                            @Html.DisplayNameFor(model => model.PrizeBondNumber)
-                        </th>
-                        <th scope="col">
-                            @Html.DisplayNameFor(model => model.PrizeBondPosition)
-                        </th>
-                        <th scope="col">
-                            @Html.DisplayNameFor(model => model.PrizeBondRewardAmount)
-                        </th>
-                        <th scope="col">
-                            @Html.DisplayNameFor(model => model.DrawLocation)
-                        </th>
-                        <th scope="col">
-                            @Html.DisplayNameFor(model => model.DrawNumber)
-                        </th>
-                        <th scope="col">
-                            @Html.DisplayNameFor(model => model.DrawDate)
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
+<div class="row mt-60" id="pbSearchResult">
+    @if (Model.Count() > 0)
+    {
+        <div class="col-12">
+            <h3 class="fs-30 fw-bold">Congratulations!</h3>
+            <p>Aap ka bond number match ho gaya hai.</p>
+            <div class="table-responsive">
+                <table class="table text-center border rounded fs-12 fs-md-16 text-nowrap">
+                    <thead class="thead-light">
                         <tr>
-                            <td scope="row">
-                                @Html.DisplayFor(modelItem => item.PrizeBondNumber)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.PrizeBondPosition.OrdinalToString())
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.PrizeBondRewardAmount)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.DrawLocation)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.DrawNumber)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.DrawDate)
-                            </td>
+                            <th scope="col">
+                                @Html.DisplayNameFor(model => model.PrizeBondNumber)
+                            </th>
+                            <th scope="col">
+                                @Html.DisplayNameFor(model => model.PrizeBondPosition)
+                            </th>
+                            <th scope="col">
+                                @Html.DisplayNameFor(model => model.PrizeBondRewardAmount)
+                            </th>
+                            <th scope="col">
+                                @Html.DisplayNameFor(model => model.DrawLocation)
+                            </th>
+                            <th scope="col">
+                                @Html.DisplayNameFor(model => model.DrawNumber)
+                            </th>
+                            <th scope="col">
+                                @Html.DisplayNameFor(model => model.DrawDate)
+                            </th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td scope="row">
+                                    @Html.DisplayFor(modelItem => item.PrizeBondNumber)
+                                </td>
+                                <td>
+                                    @{
+                                        var formated = item.PrizeBondPosition.OrdinalToString();
+                                    }
+                                    @Html.DisplayFor(modelItem => formated)
+                                </td>
+                                <td>
+                                    @{ 
+                                        string amount = item.PrizeBondRewardAmount.ToString("C", new CultureInfo("en-PK"));
+                                    }
+                                    @Html.DisplayFor(modelItem => amount)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DrawLocation)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DrawNumber)
+                                </td>
+                                <td>
+                                    @{
+                                        var dateFormated = item.DrawDate.ToString("dd MMMM yyyy");
+                                    }
+                                    @Html.DisplayFor(modelItem => dateFormated)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12 text-center">
+                <h3 class="fs-30 fw-bold mb-10">Sorry!</h3>
+                <p class="m-0">Your Prize Bond number Not Matched.</p>
+                <p class="m-0">Best of luck for next time.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4 mx-auto">
+                <div class="text-center mt-50">
+                    <div class="mt-50 d-flex">
+                        <a href="#" class="btn btn-outline-dark btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                        <a href="#" class="btn btn-outline-dark btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
 </div>

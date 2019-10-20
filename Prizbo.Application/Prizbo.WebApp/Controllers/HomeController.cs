@@ -13,43 +13,51 @@ namespace Prizbo.WebApp.Controllers
     public class HomeController : Controller
     {
         public IPrizeBondDrawResultManager PrizeBondDrawResultManager { get; set; }
+        public IPrizeBondManager PrizeBondManager { get; set; }
         public IDenominationManager DenominationManager { get; set; }
 
         public HomeController(IPrizeBondDrawResultManager prizeBondDrawResultManager,
+            IPrizeBondManager prizeBondManager,
             IDenominationManager denominationManager)
         {
             PrizeBondDrawResultManager = prizeBondDrawResultManager;
+            PrizeBondManager = prizeBondManager;
             DenominationManager = denominationManager;
         }
 
-        public IActionResult Index()
+        /// <summary>
+        /// Landing page
+        /// </summary>
+        /// <returns>Landing page</returns>
+        [ResponseCache(Duration = 999999999, Location = ResponseCacheLocation.Any, NoStore = false)]
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var data = await PrizeBondManager.GetLastPrizeBondAsync();
+            return View(data);
         }
 
-        [HttpGet]
-        public async Task<PartialViewResult> SearchPrizeBond(int denominationID, int drawNumber, IEnumerable<int> prizeBondNumbers)
+        /// <summary>
+        /// Search Prize Bond
+        /// </summary>
+        /// <param name="searchPB">Prize Bond Search Data</param>
+        /// <returns>Partial View of search result</returns>
+        [HttpPost]
+        public async Task<PartialViewResult> SearchPrizeBond(SearchPB searchPB)
         {
-            var result = await PrizeBondDrawResultManager.SearchPrizeBondAsync(denominationID, drawNumber, prizeBondNumbers);
+            var result = await PrizeBondDrawResultManager.SearchPrizeBondAsync(searchPB.DenominationID, searchPB.DrawNumber, searchPB.PrizeBondNumbers);
             return PartialView(result);
         }
 
+        /// <summary>
+        /// Get draw records for denominations 
+        /// </summary>
+        /// <param name="denominationID">Denomination ID</param>
+        /// <returns>Partial View of dropdown containing draw records</returns>
         [HttpGet]
-        public async Task<JsonResult> DominationDraws(int denominationID)
+        public async Task<PartialViewResult> DenominationDraws([FromQuery] int denominationID)
         {
             var result = await DenominationManager.GetDominationDraws(denominationID);
-            return Json(result);
+            return PartialView(result);
         }
-
-        //public IActionResult Privacy()
-        //{
-        //    return View();
-        //}
-
-        //[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        //public IActionResult Error()
-        //{
-        //    return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        //}
     }
 }

@@ -179,48 +179,53 @@ namespace PrizeBondReader
                     {
                         if (firstWinnerRead == true && secondWinnerRead == false && thirdWinnerRead == false)
                         {
-                            isValid = int.TryParse(line, out parseValue);
+                            isValid = IsValidIntegerString(line);
 
                             if (isValid)
                             {
-                                drawInformation.FirstWinnerBondNumber = parseValue;
+                                drawInformation.FirstWinnerBondNumber = line;
                             }
                         }
                         else if (firstWinnerRead == true && secondWinnerRead == true && thirdWinnerRead == false)
                         {
-                            var secondWinner = new List<int>();
+                            var secondWinner = new List<string>();
                             var secondWinnerList = line.Trim().Split("\t");
 
                             foreach (var second in secondWinnerList)
                             {
-                                isValid = int.TryParse(second, out parseValue);
+                                isValid = IsValidIntegerString(second);
 
                                 if (isValid)
                                 {
-                                    secondWinner.Add(parseValue);
+                                    secondWinner.Add(second);
                                 }
+                            }
+
+                            if (drawInformation.SecondWinnderBondNumbers == null)
+                            {
+                                drawInformation.SecondWinnderBondNumbers = new List<string>();
                             }
 
                             drawInformation.SecondWinnderBondNumbers = secondWinner;
                         }
                         else if (firstWinnerRead == true && secondWinnerRead == true && thirdWinnerRead == true)
                         {
-                            var thirdWinner = new List<int>();
+                            var thirdWinner = new List<string>();
                             var thirdWinnerList = line.Trim().Split("\t");
 
                             foreach (var third in thirdWinnerList)
                             {
-                                isValid = int.TryParse(third, out parseValue);
+                                isValid = IsValidIntegerString(third);
 
                                 if (isValid)
                                 {
-                                    thirdWinner.Add(parseValue);
+                                    thirdWinner.Add(third);
                                 }
                             }
 
                             if (drawInformation.ThirdWinnerBondNumbers == null)
                             {
-                                drawInformation.ThirdWinnerBondNumbers = new List<int>();
+                                drawInformation.ThirdWinnerBondNumbers = new List<string>();
                             }
 
                             drawInformation.ThirdWinnerBondNumbers.AddRange(thirdWinner);
@@ -273,6 +278,26 @@ namespace PrizeBondReader
             Console.WriteLine($"Prize Bond Second Winner Bond Numbers is {string.Join(", ", prizeBond.SecondWinnderBondNumbers)}");
             Console.WriteLine($"Prize Bond Third Winner Bond Prize is {prizeBond.ThirdWinnerBondPrize}");
             Console.WriteLine($"Prize Bond Third Winner Bond Numbers is {string.Join(", ", prizeBond.ThirdWinnerBondNumbers)}");
+        }
+
+        public static bool IsValidIntegerString(string data)
+        {
+            bool isNumber = true;
+
+            foreach (var item in data)
+            {
+                if (!char.IsNumber(item))
+                {
+                    isNumber = false;
+                }
+
+                if (!isNumber)
+                {
+                    break;
+                }
+            }
+
+            return isNumber;
         }
     }
 }

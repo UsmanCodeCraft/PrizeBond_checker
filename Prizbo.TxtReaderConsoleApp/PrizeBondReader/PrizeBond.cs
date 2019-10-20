@@ -10,11 +10,11 @@ namespace PrizeBondReader
         public string DrawCity { get; set; }
         public int DrawNumber { get; set; }
         public DateTime DrawDate { get; set; }
-        public int FirstWinnerBondNumber { get; set; }
+        public string FirstWinnerBondNumber { get; set; }
         public int FirstWinnerBondPrize { get; set; }
-        public List<int> SecondWinnderBondNumbers { get; set; }
+        public List<string> SecondWinnderBondNumbers { get; set; }
         public int SecondWinnerBondPrize { get; set; }
-        public List<int> ThirdWinnerBondNumbers { get; set; }
+        public List<string> ThirdWinnerBondNumbers { get; set; }
         public int ThirdWinnerBondPrize { get; set; }
     }
 }

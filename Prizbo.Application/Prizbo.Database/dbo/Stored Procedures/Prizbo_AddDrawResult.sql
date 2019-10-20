@@ -3,7 +3,7 @@
 -- Create date: 10-15-2019
 -- Description:	Add prize bond information into respective tables
 -- =============================================
-CREATE PROCEDURE Prizbo_AddDrawResult
+CREATE PROCEDURE [dbo].[Prizbo_AddDrawResult]
 	-- Add the parameters for the stored procedure here
 	@DrawBondValue INT,
 	@DrawCity VARCHAR(150),
@@ -11,9 +11,9 @@ CREATE PROCEDURE Prizbo_AddDrawResult
 	@DrawNumber INT,
 	@FirstWinnerBondNumber INT,
 	@FirstWinnerBondPrize INT,
-	@SecondWinnderBondNumbers IntegerListTableType READONLY,
+	@SecondWinnderBondNumbers StringListTableType READONLY,
 	@SecondWinnerBondPrize INT,
-	@ThirdWinnerBondNumbers IntegerListTableType READONLY,
+	@ThirdWinnerBondNumbers StringListTableType READONLY,
 	@ThirdWinnerBondPrize INT
 AS
 BEGIN

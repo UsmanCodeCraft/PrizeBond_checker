@@ -29,5 +29,25 @@ namespace PrizeBondReader.Helper
 
             return dt;
         }
+        
+        /// <summary>
+        /// Helper method for creating Data Tables
+        /// </summary>
+        /// <param name="listItems"></param>
+        /// <returns></returns>
+        public static DataTable CreateStringListTable(IEnumerable<string> listItems)
+        {
+            DataTable dt = new DataTable();
+            dt.Columns.Add("ListItem", typeof(string));
+
+            foreach (var item in listItems)
+            {
+                DataRow row = dt.NewRow();
+                row["ListItem"] = item;
+                dt.Rows.Add(row);
+            }
+
+            return dt;
+        }
     }
 }
