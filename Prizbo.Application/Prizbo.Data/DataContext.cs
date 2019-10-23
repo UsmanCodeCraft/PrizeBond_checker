@@ -27,7 +27,9 @@ namespace Prizbo.Data
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             //base.OnConfiguring(optionsBuilder);
+            //var connection = @"Server=34.205.134.163;Database=PrizboPK;uid=sa; pwd=Abc@!@#$%;";
             var connection = @"Server=.;Database=PrizboPK;Trusted_Connection=True;ConnectRetryCount=0";
+
             optionsBuilder.UseSqlServer(connection);
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)

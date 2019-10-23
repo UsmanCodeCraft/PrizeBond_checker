@@ -298,8 +298,8 @@ function AJAXForSearchPrizeBond(url,data, callback, errorHandler, completeHandle
                     window.location.reload(true);
                 }
 
-                // If status is 500 and in debug mode, then display error
-                if (xhr.status && xhr.status == 500 && debug) {
+                // If status is 500, then display error
+                if (xhr.status && xhr.status == 500) {
                     alert('An error occurred: \n\n' + err.Message + '\n\nPlease notify development.');
                 }
             }

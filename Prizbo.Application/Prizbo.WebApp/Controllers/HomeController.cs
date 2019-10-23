@@ -25,19 +25,8 @@ namespace Prizbo.WebApp.Controllers
         /// </summary>
         /// <returns>Landing page</returns>
         [ResponseCache(Duration = 999999999, Location = ResponseCacheLocation.Any, NoStore = false)]
-        public async Task<IActionResult> Index()
-        {
-            var lastPrizeBond = await PrizeBondManager.GetLastPrizeBondAsync();
-            var lastPrizeBondDenominations = await DenominationManager.GetDominationDraws(lastPrizeBond.DenominationID);
-
-            var data = new IndexPageVM
-            {
-                LastPrizeBond = lastPrizeBond,
-                LastPrizeBondDenominationDraws = lastPrizeBondDenominations
-            };
-
-            return View(data);
-        }
+        public async Task<IActionResult> Index() =>
+            View(await PrizeBondManager.GetPageLoadDataAsync());
 
         /// <summary>
         /// Search Prize Bond
@@ -45,22 +34,18 @@ namespace Prizbo.WebApp.Controllers
         /// <param name="searchPB">Prize Bond Search Data</param>
         /// <returns>Partial View of search result</returns>
         [HttpPost]
-        public async Task<PartialViewResult> SearchPrizeBond(SearchPB searchPB)
-        {
-            var result = await PrizeBondDrawResultManager.SearchPrizeBondAsync(searchPB.DenominationID, searchPB.DrawNumber, searchPB.PrizeBondNumbers);
-            return PartialView(result);
-        }
+        public async Task<PartialViewResult> SearchPrizeBond(SearchPB searchPB) =>
+            PartialView(await PrizeBondDrawResultManager.SearchPrizeBondAsync(searchPB.DenominationID, searchPB.DrawNumber, searchPB.PrizeBondNumbers));
+        
 
         /// <summary>
         /// Get draw records for denominations 
         /// </summary>
         /// <param name="denominationID">Denomination ID</param>
-        /// <returns>Partial View of dropdown containing draw records</returns>
+        /// <returns>Partial View of drop down containing draw records</returns>
         [HttpGet]
-        public async Task<PartialViewResult> DenominationDraws([FromQuery] int denominationID)
-        {
-            var result = await DenominationManager.GetDominationDraws(denominationID);
-            return PartialView(result);
-        }
+        [ResponseCache(Duration = 999999999, Location = ResponseCacheLocation.Any, NoStore = false)]
+        public async Task<PartialViewResult> DenominationDraws([FromQuery] int denominationID) => 
+            PartialView(await DenominationManager.GetDominationDraws(denominationID));        
     }
 }
