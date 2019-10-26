@@ -40,8 +40,9 @@ $purple:  #6f42c1 !default;
 $pink:    #e83e8c !default;
 $red:     #dc3545 !default;
 $orange:  #fd7e14 !default;
-$yellow:  #ffc107 !default;
-$green:   #18633e !default;
+// $yellow:  #ffc107 !default;
+$yellow:  #fadc41 !default;
+$green:   #046b52 !default;
 $teal:    #20c997 !default;
 $cyan:    #17a2b8 !default;
 
@@ -319,7 +320,8 @@ $lead-font-weight:            300 !default;
 
 $small-font-size:             80% !default;
 
-$text-muted:                  $gray-600 !default;
+// $text-muted:                  $gray-600 !default;
+$text-muted:                  #c9c9c9 !default;
 
 $blockquote-small-color:      $gray-600 !default;
 $blockquote-small-font-size:  $small-font-size !default;
@@ -826,7 +828,8 @@ $jumbotron-bg:                      $gray-200 !default;
 $card-spacer-y:                     .75rem !default;
 $card-spacer-x:                     1.25rem !default;
 $card-border-width:                 $border-width !default;
-$card-border-radius:                $border-radius !default;
+// $card-border-radius:                $border-radius !default;
+$card-border-radius:                10px !default;
 $card-border-color:                 rgba($black, .125) !default;
 $card-inner-border-radius:          calc(#{$card-border-radius} - #{$card-border-width}) !default;
 $card-cap-bg:                       rgba($black, .03) !default;

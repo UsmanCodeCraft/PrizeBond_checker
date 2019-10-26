@@ -1,35 +1,36 @@
 /*VARIABLES*/
 
 :root {
-  --primary: #18633e;
+  --primary: #046b52;
+  font-size: 18px;
 }
 
 /*FONTFACE*/
 
 @font-face {
-  font-family: 'Prizbo';
-  src: url('../fonts/Circular-Regular.otf');
+  font-family: "Regular";
+  src: url("../fonts/r.otf");
   font-style: normal;
   font-weight: 400;
 }
 
 @font-face {
-  font-family: 'Prizbo';
-  src: url('../fonts/Circular-Bold.otf');
+  font-family: "Regular";
+  src: url("../fonts/b.otf");
   font-style: normal;
   font-weight: bold;
 }
 
 @font-face {
-  font-family: 'Prizbo Caps';
-  src: url('../fonts/Circular-Regular.otf');
+  font-family: "Bold";
+  src: url("../fonts/r.otf");
   font-style: normal;
   font-weight: 400;
 }
 
 @font-face {
-  font-family: 'Prizbo Caps';
-  src: url('../fonts/Circular-Bold.otf');
+  font-family: "Bold";
+  src: url("../fonts/b.otf");
   font-style: normal;
   font-weight: bold;
 }
@@ -38,7 +39,7 @@
 
 html,
 body {
-  font-family: "Circular Std", sans-serif;
+  font-family: "Regular", sans-serif;
   scroll-behavior: smooth;
 }
 
@@ -49,7 +50,7 @@ main {
 /*TYPOGRAPHY*/
 
 .font-caps {
-	font-family: 'Prizbo Caps', sans-serif;
+  font-family: "Bold", sans-serif;
 }
 
 .pulse {
@@ -100,7 +101,7 @@ main {
 }
 
 .custom-pill-radio::after {
-  content: '';
+  content: "";
   position: absolute;
   display: block;
   height: calc(100% - 20px);
@@ -169,7 +170,7 @@ main {
 
 /*REACTION ICON*/
 
-#reaction-icon {
+.reaction-icon {
   right: 15px;
   top: 50%;
   transform: translate(0, -50%);
@@ -186,6 +187,32 @@ main {
 
 .btn-refresh:hover {
   transform: translate(0, -50%) rotateZ(-180deg);
+}
+
+/* MULTIPLE DISMISS BUTTON */
+.multiple-dismiss {
+  right: -10px;
+  bottom: calc(100% - 10px);
+  display: inline-flex;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  width: 20px;
+  border-radius: 100px;
+}
+
+/* SERIES DISMISS BUTTON */
+.series-dismiss {
+  right: 5px;
+  bottom: calc(100% - 10px);
+  height: 20px;
+  width: 20px;
+  border-radius: 100px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /*ADD MORE BUTTON*/
@@ -206,7 +233,7 @@ main {
   font-size: 1.25rem;
   padding-top: 8px;
   border: 4px solid #fff;
-  box-shadow: 0 0 2px 1px rgba(0,0,0,0.2);
+  box-shadow: 0 0 2px 1px rgba(0, 0, 0, 0.2);
 }
 
 .btn-circle:hover {
@@ -232,8 +259,8 @@ main {
 #modalMenu .modal-dialog {
   margin: 0;
   max-width: unset;
+  min-height: 100%;
   width: 100%;
-  height: 100%;
 }
 
 #modalMenu .modal-content {
@@ -250,4 +277,43 @@ main {
 }
 .icon-linkedin:hover {
   color: #007ab9 !important;
+}
+
+/* CARDS */
+
+.card-footer-right {
+  right: 1rem;
+  bottom: 1rem;
+}
+
+.card.locked {
+  cursor: not-allowed;
+  background-color: #f1f1f1;
+  position: relative;
+}
+
+.card.locked::after {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  height: 20px;
+  width: 20px;
+  background: url("../images/locked.svg") center/contain no-repeat;
+}
+
+.dropdown input:empty {
+  background-color: #f1f1f1;
+}
+
+.input-match,
+.input-match:focus {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.input-nomatch,
+.input-nomatch:focus {
+  background-color: #000;
+  color: #fff;
 }

@@ -101,11 +101,11 @@ sup {
   top: -.5em; }
 
 a {
-  color: #18633e;
+  color: #046b52;
   text-decoration: none;
   background-color: transparent; }
   a:hover {
-    color: #092517;
+    color: #012119;
     text-decoration: underline; }
 
 a:not([href]):not([tabindex]) {
@@ -146,7 +146,7 @@ table {
 caption {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
-  color: #6c757d;
+  color: #c9c9c9;
   text-align: left;
   caption-side: bottom; }
 
