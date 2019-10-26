@@ -41,6 +41,7 @@ html,
 body {
   font-family: "Regular", sans-serif;
   scroll-behavior: smooth;
+  font-display: swap;
 }
 
 main {
@@ -316,4 +317,11 @@ main {
 .input-nomatch:focus {
   background-color: #000;
   color: #fff;
+}
+
+/* MISC */
+.btn-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
