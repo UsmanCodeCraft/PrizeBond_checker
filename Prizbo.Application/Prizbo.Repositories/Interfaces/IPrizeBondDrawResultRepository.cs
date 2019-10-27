@@ -7,6 +7,6 @@ namespace Prizbo.Repositories
 {
     public interface IPrizeBondDrawResultRepository : IGenericRepository<PrizeBondDrawResult>
     {
-        Task<IEnumerable<PrizeBondResult>> SearchPrizeBondAsync(int denominationID, int drawNumber, IEnumerable<string> prizeBondNumbers);
+        Task<PrizeBondMultiple> SearchPrizeBondAsync(int denominationID, int drawNumber, IEnumerable<string> prizeBondNumbers);
     }
 }

@@ -4,21 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prizbo 🏆</title>
-
-    <environment include="Development"></environment>
-
-    @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />*@
-    <link rel="stylesheet" href="~/css/bootstrap.css">
-    <link rel="stylesheet" href="~/css/style.css">
-    <link rel="shortcut icon" href="favicon.ico" />
-    <script src="~/js/utils.js"></script>
-    @*<environment exclude="Development">
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css"
+    <environment include="Development">
+        @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />*@
+        <link rel="stylesheet" href="~/css/bootstrap.css">
+    </environment>
+    <environment exclude="Development">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css"
                   asp-fallback-href="~/lib/bootstrap/dist/css/bootstrap.min.css"
                   asp-fallback-test-class="sr-only" asp-fallback-test-property="position" asp-fallback-test-value="absolute"
                   crossorigin="anonymous"
                   integrity="sha256-eSi1q2PG6J7g7ib17yAaWMcrr5GrtohYChqibrV7PBE=" />
-        </environment>*@
+        </environment>
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <script src="~/js/utils.js"></script>
     @*<link rel="stylesheet" href="~/css/site.css" />*@
 </head>
 <body>
@@ -27,38 +26,159 @@
         <div class="container">
             <div class="row">
                 <partial name="_CookieConsentPartial" optional="false" />
-                    @RenderBody()
+                @RenderBody()
             </div>
         </div>
     </main>
     <partial name="~/Views/Shared/_Language.cshtml" optional="false" />
     <partial name="~/Views/Shared/_Top.cshtml" optional="false" />
     <partial name="~/Views/Shared/_Footer.cshtml" optional="false" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
-    <script src="https://use.fontawesome.com/09675851a6.js"></script>
-    <script src="~/js/app.js" asp-append-version="true"></script>
-
-    @*<environment include="Development">
-        <script src="~/lib/jquery/dist/jquery.js"></script>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    @*<script src="~/lib/jquery/dist/jquery.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/  /jquery.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>*@
+    @*<script src="https://use.fontawesome.com/09675851a6.js"></script>*@
+    <environment include="Development">
+        <script src="~/lib/underscore/underscore-min.js" type="text/javascript"></script>
+        <script src="~/lib/jquery/dist/jquery.js" type="text/javascript"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js" type="text/javascript"></script>
+        <script src="~/lib/fontawesome/font-awesome.js" type="text/javascript"></script>
     </environment>
     <environment exclude="Development">
+        <script src="http://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.5.2/underscore-min.js"
+                asp-fallback-src="~/lib/underscore/underscore-min.js"
+                type="text/javascript">
+        </script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"
                 asp-fallback-src="~/lib/jquery/dist/jquery.min.js"
                 asp-fallback-test="window.jQuery"
                 crossorigin="anonymous"
-                integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=">
+                integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+                type="text/javascript">
         </script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/js/bootstrap.bundle.min.js"
                 asp-fallback-src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
                 asp-fallback-test="window.jQuery && window.jQuery.fn && window.jQuery.fn.modal"
                 crossorigin="anonymous"
-                integrity="sha256-E/V4cWE4qvAeO5MOhjtGtqDzPndRO1LBk8lJ/PR7CA4=">
+                integrity="sha256-E/V4cWE4qvAeO5MOhjtGtqDzPndRO1LBk8lJ/PR7CA4="
+                type="text/javascript">
         </script>
-    </environment>*@
+        <script src="https://use.fontawesome.com/09675851a6.js"
+                asp-fallback-src="~/lib/fontawesome/font-awesome.js"
+                type="text/javascript">
+        </script>
+    </environment>
+    @*<script src="~/js/app.js" asp-append-version="true"></script>*@
     <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script type="text/javascript">
+        $(function () {
+            Prizbo.Index.init();
+        });
+    </script>
     @RenderSection("Scripts", required: false)
+    <script type="text/template" id="templateSearchSuccess">
+        <div class="row mt-60" id="pbSearchResult">
+            <div class="col-12">
+                <h3 class="fs-30 fw-bold">Congratulations!</h3>
+                <p>Aap ka bond number match ho gaya hai.</p>
+                <div class="table-responsive">
+                    <table class="table text-center border rounded fs-12 fs-md-16 text-nowrap">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">Bond No.</th>
+                                <th scope="col">Prize Category</th>
+                                <th scope="col">Prize Amount</th>
+                                <th scope="col">Draw Place</th>
+                                <th scope="col">Draw No.</th>
+                                <th scope="col">Draw Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% _.each(prizebondResults, function(item, key, arr) { %>
+                            <tr>
+                                <td scope="row">
+                                    <%= item.PrizeBondNumber %>
+                                </td>
+                                <td>
+                                    <%= item.PrizeBondPositionFormatted %>
+                                </td>
+                                <td>
+                                    <%= item.PrizeBondRewardAmountFormatted %>
+                                </td>
+                                <td>
+                                    <%= item.DrawLocation %>
+                                </td>
+                                <td>
+                                    <%= item.DrawNumber %>
+                                </td>
+                                <td>
+                                    <%= item.DrawDateFormatted %>
+                                </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </script>
+    <script type="text/template" id="templateSearchFailure">
+        <div class="row mt-60" id="pbSearchResult">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h3 class="fs-30 fw-bold mb-10">Sorry!</h3>
+                    <p class="m-0">Your Prize Bond number Not Matched.</p>
+                    <p class="m-0">Best of luck for next time.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 mx-auto">
+                    <div class="text-center mt-50">
+                        <div class="mt-50 d-flex">
+                            <a href="#" class="btn btn-outline-dark btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                            <a href="#" class="btn btn-outline-dark btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </script>
+    <script type="text/template" id="templateMultiplePB">
+        <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <div class="mb-3">
+                <div class="position-relative">
+                    <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
+                    <input type="text" maxlength="6" placeholder="000000" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
+                </div>
+            </div>
+        </div>
+    </script>
+    <script type="text/template" id="templateSeriesPB">
+        <div class="row">
+            <div class="col-5 col-md-4 mx-auto mb-3">
+                <div class="mb-3">
+                    <div class="position-relative">
+                        <input type="text" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center">
+                    </div>
+                </div>
+            </div>
+            <div class="col px-2 px-md-4">
+                <hr class="horizontal-divider">
+            </div>
+            <div class="col-5 col-md-4 mx-auto mb-3">
+                <div class="mb-3">
+                    <div class="position-relative">
+                        <input type="text" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-auto mx-auto">
+                    <button onclick="Prizbo.Index.RemoveInputForSeriesPB()" class="btn btn-danger btn-circle">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </script>
 </body>
 </html>

@@ -24,45 +24,6 @@
         </div>
         <div id="pbDrawsDDL" class="dropdown w-100 mb-3 ml-md-10">
             <partial name="DenominationDraws" model="Model.LastPrizeBondDenominationDraws" optional="false" />
-            @*<a id="pbDrawsDDLItem" data-value="Draw @Model.LastPrizeBond.DrawNumber - @Model.LastPrizeBond.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@Model.LastPrizeBond.DrawNumber" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
-                Draw @Model.LastPrizeBond.DrawNumber - @Model.LastPrizeBond.DrawDate.ToString("dd MMMM yyyy")
-            </a>
-            <div class="dropdown-menu rounded-bottom w-100" aria-labelledby="dropdownMenuLink">
-                @if (firstRecord != null)
-                {
-                    <h6 class="dropdown-header font-caps">New</h6>
-                    <a class="dropdown-item pbDrawListItem" data-value="Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@firstRecord.DrawNumber" href="#">
-                        <span class="row">
-                            <span class="col-4">Draw @firstRecord.DrawNumber</span>
-                            <span class="col-8">@firstRecord.DrawDate.ToString("dd MMMM yyyy")</span>
-                        </span>
-                    </a>
-                    <div class="dropdown-divider"></div>
-                }
-
-                @foreach (var item in Model.LastPrizeBondDenominationDraws.Skip(1))
-                {
-                    <h6 class="dropdown-header font-caps">Previous</h6>
-                    <a class="dropdown-item pbDrawListItem" data-value="Draw @item.DrawNumber - @item.DrawDate.ToString("dd MMMM yyyy")" data-show-value="@item.DrawNumber" href="#">
-                        <span class="row">
-                            <span class="col-4">Draw @item.DrawNumber</span>
-                            <span class="col-8">@item.DrawDate.ToString("dd MMMM yyyy")</span>
-                        </span>
-                    </a>
-                }
-
-                @if (Model.LastPrizeBondDenominationDraws.Count() > 1)
-                {
-                    <div class="dropdown-divider"></div>
-                }
-
-                <a class="dropdown-item pbDrawListItem" data-value="Last 6 years" data-show-value="0" href="#">
-                    <span class="row">
-                        <span class="col-4">Last 6 years</span>
-                        <span class="col-8"></span>
-                    </span>
-                </a>
-            </div>*@
         </div>
     </form>
     <div class="row">
@@ -91,13 +52,8 @@
                             <div class="d-flex mb-3">
                                 <div class="position-relative">
                                     <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
-                                    <input id="pbSingleNumber" type="text" maxlength="6" placeholder="123456" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold">
+                                    <input id="pbSingleNumber" type="text" maxlength="6" data-search="true" placeholder="000000" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                 </div>
-                            </div>
-                            <div class="position-relative text-center">
-                                <button onclick="searchForSinglePB()" class="btn btn-primary btn-circle" style="width:100% !important">
-                                    Search
-                                </button>
                             </div>
                             <div class="text-center">
                                 <img src="./images/arrow-up.svg" width="60" class="position-relative" style="top: -6.2rem; right: 8.5rem;">
@@ -118,7 +74,7 @@
                                 <div class="mb-3">
                                     <div class="position-relative">
                                         <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
-                                        <input type="text" maxlength="6" placeholder="123456" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
+                                        <input type="text" maxlength="6" placeholder="000000" data-search="true" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                     </div>
                                 </div>
                                 <div class="text-center d-none d-md-block">
@@ -130,24 +86,15 @@
                                 <div class="mb-3">
                                     <div class="position-relative">
                                         <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
-                                        <input type="text" maxlength="6" placeholder="123456" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
+                                        <input type="text" maxlength="6" placeholder="000000" data-search="true" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-6 col-md-auto text-center mb-3">
-                            <button onclick="addInputForMultiplePB()" class="btn btn-primary btn-circle">
+                            <button onclick="Prizbo.Index.AddInputForMultiplePB()" class="btn btn-primary btn-circle">
                                 <i class="fa fa-plus"></i>
                             </button>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3 px-1 mx-auto mb-60">
-                        <div class="d-flex mb-3">
-                            <div class="position-relative text-center">
-                                <button onclick="searchForMultiplePB()" class="btn btn-primary btn-circle" style="width:100% !important">
-                                    Search
-                                </button>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -162,7 +109,7 @@
                             <div class="col-5 col-md-4 mx-auto mb-3">
                                 <div class="mb-3">
                                     <div class="position-relative">
-                                        <input type="text" maxlength="6" placeholder="123456" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center">
+                                        <input type="text" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
                                     </div>
                                 </div>
                                 <div class="text-center">
@@ -176,7 +123,7 @@
                             <div class="col-5 col-md-4 mx-auto mb-3">
                                 <div class="mb-3">
                                     <div class="position-relative">
-                                        <input type="text" maxlength="6" placeholder="123456" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
+                                        <input type="text" maxlength="6" placeholder="000000" data-search="true" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
                                     </div>
                                 </div>
                             </div>
@@ -184,7 +131,7 @@
                     </div>
                     <div class="row">
                         <div class="col-auto mx-auto">
-                            <button onclick="addInputForSeriesPB()" class="btn btn-primary btn-circle">
+                            <button onclick="Prizbo.Index.AddInputForSeriesPB()" class="btn btn-primary btn-circle">
                                 <i class="fa fa-plus"></i>
                             </button>
                         </div>

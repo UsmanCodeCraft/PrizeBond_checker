@@ -58,5 +58,32 @@ BEGIN
 	ORDER BY
 		pbdr.RewardType;
 
+	IF (@DrawNumber <> 0)
+	BEGIN
+		SELECT
+			pbdr.PrizeBondNumber AS 'PrizeBondNumber',
+			pbdr.RewardType AS 'PrizeBondPosition',
+			c.Name AS 'DrawLocation',
+			CASE WHEN pbdr.RewardType = 1 THEN d.FirstPrize ELSE CASE WHEN pbdr.RewardType = 2 THEN d.SecondPrize ELSE d.ThirdPrize END END AS 'PrizeBondRewardAmount',
+			pb.DrawNumber AS 'DrawNumber',
+			pb.DrawDate AS 'DrawDate'
+		FROM 
+			dbo.PrizeBonds pb
+		INNER JOIN
+			dbo.PrizeBondDrawResults pbdr
+				ON pb.ID = pbdr.PrizeBondID
+		INNER JOIN
+			dbo.Cities c
+				ON pb.CityID = c.ID
+		INNER JOIN
+			dbo.Denominations d
+				ON pb.DenominationID = d.ID
+		WHERE
+			pb.DrawNumber =  @DrawNumber
+			AND pb.DenominationID = @DenominationID
+		ORDER BY
+			pbdr.RewardType;
+	END
+
 	IF OBJECT_ID('tempdb..#PastSixYears') IS NOT NULL DROP TABLE #PastSixYears
 END

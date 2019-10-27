@@ -96,12 +96,13 @@ namespace Prizbo.Repositories
 
         public virtual async Task<PagedData<TEntity>> FindAsync(Expression<Func<TEntity, bool>> filter = null, string orderBy = null, int? pageNumber = 0, int? pageSize = 0, params Expression<Func<TEntity, object>>[] includeExpressions)
         {
-            //out int totalCount,
             IQueryable<TEntity> query = context.Set<TEntity>();
+
             if (filter != null)
             {
                 query = query.Where(filter);
             }
+
             if (includeExpressions.Any())
             {
                 foreach (var includeExpression in includeExpressions)
@@ -109,28 +110,33 @@ namespace Prizbo.Repositories
                     query = query.Include(includeExpression);
                 }
             }
+
             var result = new PagedData<TEntity>();
             try
             {
                 //Make sure property to order on is a valid property of the object, otherwise user default
                 //Get distinct rows
                 query = query.Distinct();
-                //Get the count
-                //result.TotalCount = await query.CountAsync();
+
                 result.Items = await Task.FromResult(OrderedPage(query, orderBy, pageNumber, pageSize).ToList());
+                
+                //Get the count
                 result.TotalCount = result.Items.Count();
             }
             catch (Exception ex)
             {
                 throw ex;
             }
+
             return result;
         }
 
         public virtual async Task<IEnumerable<TEntity>> GetAllAsync()
         {
-            return await context.Set<TEntity>().AsNoTracking().ToListAsync();
+            var dbcon = context.Database.GetDbConnection();
+            return   await context.Set<TEntity>().AsNoTracking().ToListAsync();
         }
+        
 
         public virtual async Task<PagedData<TEntity>> GetAllAsync(string orderBy = null, int? pageNumber = 0, int? pageSize = 0)
         {

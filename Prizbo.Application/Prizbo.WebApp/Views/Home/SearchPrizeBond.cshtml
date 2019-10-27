@@ -1,6 +1,8 @@
 ﻿@model IEnumerable<PrizeBondResult>
-
-<div class="row mt-60" id="pbSearchResult">
+@{ 
+    var additionalData = ViewBag.SearchAdditionalResult;
+}
+<div class="row mt-60" id="pbSearchResult" data-additionalData="@additionalData">
     @if (Model.Count() > 0)
     {
         <div class="col-12">
@@ -38,16 +40,10 @@
                                     @Html.DisplayFor(modelItem => item.PrizeBondNumber)
                                 </td>
                                 <td>
-                                    @{
-                                        var formated = item.PrizeBondPosition.OrdinalToString();
-                                    }
-                                    @Html.DisplayFor(modelItem => formated)
+                                    @Html.DisplayFor(modelItem => item.PrizeBondPositionFormatted)
                                 </td>
                                 <td>
-                                    @{ 
-                                        string amount = item.PrizeBondRewardAmount.ToString("C", new CultureInfo("ur-PK"));
-                                    }
-                                    @Html.DisplayFor(modelItem => amount)
+                                    @Html.DisplayFor(modelItem => item.PrizeBondRewardAmountFormatted)
                                 </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.DrawLocation)
@@ -56,10 +52,7 @@
                                     @Html.DisplayFor(modelItem => item.DrawNumber)
                                 </td>
                                 <td>
-                                    @{
-                                        var dateFormated = item.DrawDate.ToString("dd MMMM yyyy");
-                                    }
-                                    @Html.DisplayFor(modelItem => dateFormated)
+                                    @Html.DisplayFor(modelItem => item.DrawDateFormatted)
                                 </td>
                             </tr>
                         }
@@ -87,6 +80,5 @@
                 </div>
             </div>
         </div>
-
     }
 </div>

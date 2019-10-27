@@ -1,5 +1,6 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using Prizbo.Services;
 using Prizbo.WebApp.Models;
 
@@ -34,9 +35,24 @@ namespace Prizbo.WebApp.Controllers
         /// <param name="searchPB">Prize Bond Search Data</param>
         /// <returns>Partial View of search result</returns>
         [HttpPost]
-        public async Task<PartialViewResult> SearchPrizeBond(SearchPB searchPB) =>
-            PartialView(await PrizeBondDrawResultManager.SearchPrizeBondAsync(searchPB.DenominationID, searchPB.DrawNumber, searchPB.PrizeBondNumbers));
-        
+        public async Task<PartialViewResult> SearchPrizeBond(SearchPB searchPB)
+        {
+            var data = await PrizeBondDrawResultManager.SearchPrizeBondAsync(searchPB.DenominationID, searchPB.DrawNumber, searchPB.PrizeBondNumbers);
+            ViewBag.SearchAdditionalResult = JsonConvert.SerializeObject(data.SearchDonminationDrawRecords);
+            return PartialView(data.SearchDataResult);
+        }
+
+        ///// <summary>
+        ///// Search Prize Bond
+        ///// </summary>
+        ///// <param name="denominationID">Prize bond denomination id</param>
+        ///// <param name="drawNumber">Prize bond draw number</param>
+        ///// <returns>Partial View of search result</returns>
+        //[HttpGet]
+        //public async Task<JsonResult> GetPrizeBondData(int denominationID, int drawNumber)
+        //{
+        //    return await PrizeBondDrawResultManager.SearchPrizeBondAsync(denominationID, drawNumber);
+        //}
 
         /// <summary>
         /// Get draw records for denominations 

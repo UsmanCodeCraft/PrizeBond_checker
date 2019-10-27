@@ -14,27 +14,35 @@ namespace Prizbo.Data
             //this.Configuration.LazyLoadingEnabled = false;
             //this.Configuration.ProxyCreationEnabled = false;
         }
+
         public DataContext()
         {
 
         }
+
         public DbSet<City> Cities { get; set; }
+
         public DbSet<Denomination> Denominations { get; set; }
+
         public DbSet<PrizeBond> PrizeBonds { get; set; }
+
         public DbSet<PrizeBondDrawResult> PrizeBondDrawResults { get; set; }
+
         public DbSet<Schedule> Schedules { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            //base.OnConfiguring(optionsBuilder);
-            //var connection = @"Server=34.205.134.163;Database=PrizboPK;uid=sa; pwd=Abc@!@#$%;";
-            var connection = @"Server=.;Database=PrizboPK;Trusted_Connection=True;ConnectRetryCount=0";
-
-            optionsBuilder.UseSqlServer(connection);
+            if (!optionsBuilder.IsConfigured)
+            {
+                //base.OnConfiguring(optionsBuilder);
+                var connection = @"Server=34.205.134.163;Database=PrizboPK;uid=sa; pwd=Abc@!@#$%;";
+                //var connection = @"Server=34.205.134.163;Database=PrizboPK;uid=sa;pwd=Abc@!@#$%;Trusted_Connection=True;ConnectRetryCount=0";
+                optionsBuilder.UseSqlServer(connection);
+            }
         }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //modelBuilder.ApplyAllConfigurations();
             base.OnModelCreating(modelBuilder);
             new CityMap(modelBuilder.Entity<City>());
             new DenominationMap(modelBuilder.Entity<Denomination>());

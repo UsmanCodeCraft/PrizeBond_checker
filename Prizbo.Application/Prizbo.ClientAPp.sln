@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.27130.2010
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29123.88
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prizbo.Common", "Prizbo.Common\Prizbo.Common.csproj", "{4A1107CD-7420-4013-87CA-6B23777168CF}"
 EndProject
@@ -27,7 +27,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prizbo.Services.UnitTests",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prizbo.WebApp", "Prizbo.WebApp\Prizbo.WebApp.csproj", "{36072616-6CAC-40CA-A28C-D9410106818F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Prizbo.Services.MSTests", "Prizbo.Services.MSTests\Prizbo.Services.MSTests.csproj", "{3248081E-0839-4686-B956-7EC2848E8396}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prizbo.Services.MSTests", "Prizbo.Services.MSTests\Prizbo.Services.MSTests.csproj", "{3248081E-0839-4686-B956-7EC2848E8396}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

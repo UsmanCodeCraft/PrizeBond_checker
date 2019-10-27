@@ -38,23 +38,23 @@ namespace Prizbo.WebApp
                 options.MinimumSameSitePolicy = SameSiteMode.None;
             });
 
-            var ServiceAssemblyToScan = Assembly.GetAssembly(typeof(PrizeBondDrawResultManager));
-            services.RegisterAssemblyPublicNonGenericClasses(ServiceAssemblyToScan)
-              .Where(c => c.Name.EndsWith("Manager"))
-              .AsPublicImplementedInterfaces(ServiceLifetime.Scoped);
-
-            var repositoryAssemblyToScan = Assembly.GetAssembly(typeof(PrizeBondDrawResultRepository));
+            var repositoryAssemblyToScan = Assembly.GetAssembly(typeof(PrizeBondRepository));
             services.RegisterAssemblyPublicNonGenericClasses(repositoryAssemblyToScan)
               .Where(c => c.Name.EndsWith("Repository"))
               .AsPublicImplementedInterfaces(ServiceLifetime.Scoped);
 
+            var serviceAssemblyToScan = Assembly.GetAssembly(typeof(PrizeBondManager));
+            services.RegisterAssemblyPublicNonGenericClasses(serviceAssemblyToScan)
+              .Where(c => c.Name.EndsWith("Manager"))
+              .AsPublicImplementedInterfaces(ServiceLifetime.Scoped);
+
             services.AddScoped<DbContext, DataContext>();
             
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
             services.AddAntiforgery();
             services.AddAutoMapper();
-            services.AddDbContext<DataContext>(opt => opt.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+            services.AddDbContext<DataContext>(opt => opt.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")).EnableSensitiveDataLogging());
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
