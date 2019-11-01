@@ -13,6 +13,7 @@ namespace Prizbo.Data.Maps
 
             // Column Mappings
             builder.Property(t => t.Name).HasColumnName("Name").HasMaxLength(150);
+            builder.Property(t => t.ImageURL).HasColumnName("ImageURL").HasMaxLength(550);
 
             // Relationship Mappings
             builder.HasMany(s => s.PrizeBonds)

@@ -169,7 +169,7 @@ main {
 
 /*REACTION ICON*/
 
-#reaction-icon {
+.reaction-icon {
   right: 15px;
   top: 50%;
   transform: translate(0, -50%);
@@ -251,3 +251,84 @@ main {
 .icon-linkedin:hover {
   color: #007ab9 !important;
 }
+
+/* CARDS */
+
+.card-footer-right {
+    right: 1rem;
+    bottom: 1rem;
+}
+
+.card.locked {
+    cursor: not-allowed;
+    background-color: #f1f1f1;
+    position: relative;
+}
+
+    .card.locked::after {
+        content: "";
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        height: 20px;
+        width: 20px;
+        background: url("../images/locked.svg") center/contain no-repeat;
+    }
+
+.dropdown input:empty {
+    background-color: #f1f1f1;
+}
+
+.input-match,
+.input-match:focus {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.input-nomatch,
+.input-nomatch:focus {
+    background-color: #000;
+    color: #fff;
+}
+
+/* MISC */
+.btn-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* MULTIPLE DISMISS BUTTON */
+.multiple-dismiss {
+    right: -10px;
+    bottom: calc(100% - 10px);
+    display: inline-flex;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    width: 20px;
+    border-radius: 100px;
+}
+
+/* SERIES DISMISS BUTTON */
+.series-dismiss {
+    right: 5px;
+    bottom: calc(100% - 10px);
+    height: 20px;
+    width: 20px;
+    border-radius: 100px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-dec-none {
+    text-decoration: none !important;
+    color: #18633e;
+    text-decoration: none;
+    background-color: transparent;
+}
+

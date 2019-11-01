@@ -300,7 +300,7 @@ main {
   right: 0.65rem;
   height: 20px;
   width: 20px;
-  background: url("../images/locked.svg") center/contain no-repeat;
+  background: url("~/images/locked.svg") center/contain no-repeat;
 }
 
 .dropdown input:empty {

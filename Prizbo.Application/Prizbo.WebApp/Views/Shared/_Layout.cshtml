@@ -22,14 +22,8 @@
 </head>
 <body>
     <partial name="~/Views/Shared/_header.cshtml" optional="false" />
-    <main>
-        <div class="container">
-            <div class="row">
-                <partial name="_CookieConsentPartial" optional="false" />
-                @RenderBody()
-            </div>
-        </div>
-    </main>
+    @*<partial name="_CookieConsentPartial" optional="false" />*@
+    @RenderBody()
     <partial name="~/Views/Shared/_Language.cshtml" optional="false" />
     <partial name="~/Views/Shared/_Top.cshtml" optional="false" />
     <partial name="~/Views/Shared/_Footer.cshtml" optional="false" />
@@ -76,7 +70,7 @@
     </script>
     @RenderSection("Scripts", required: false)
     <script type="text/template" id="templateSearchSuccess">
-        <div class="row mt-60" id="pbSearchResult">
+        <div class="mt-60" id="pbSearchResult">
             <div class="col-12">
                 <h3 class="fs-30 fw-bold">Congratulations!</h3>
                 <p>Aap ka bond number match ho gaya hai.</p>
@@ -119,10 +113,20 @@
                     </table>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 mx-auto">
+                    <div class="text-center mt-50">
+                        <div class="mt-50 d-flex">
+                            <a href="#" class="btn btn-warning rounded-pill btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                            <a href="#" class="btn btn-warning rounded-pill btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </script>
     <script type="text/template" id="templateSearchFailure">
-        <div class="row mt-60" id="pbSearchResult">
+        <div class="mt-60" id="pbSearchResult">
             <div class="row">
                 <div class="col-12 text-center">
                     <h3 class="fs-30 fw-bold mb-10">Sorry!</h3>
@@ -134,8 +138,10 @@
                 <div class="col-12 col-md-6 col-lg-4 mx-auto">
                     <div class="text-center mt-50">
                         <div class="mt-50 d-flex">
-                            <a href="#" class="btn btn-outline-dark btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
-                            <a href="#" class="btn btn-outline-dark btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                            <a href="#"
+                               class="btn btn-warning rounded-pill btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                            <a href="#"
+                               class="btn btn-warning rounded-pill btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
                         </div>
                     </div>
                 </div>
@@ -146,14 +152,17 @@
         <div class="col-6 col-md-3 col-lg-2 mb-3">
             <div class="mb-3">
                 <div class="position-relative">
-                    <img src="./images/reactions/happy.svg" height="25" class="position-absolute" id="reaction-icon" data-reaction="happy">
+                    <img src="./images/reactions/happy.svg" height="25" class="position-absolute reaction-icon" id="reaction-icon" data-reaction="happy">
                     <input type="text" maxlength="6" placeholder="000000" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
+                    <button class="position-absolute multiple-dismiss btn">
+                        <img src="./images/cross.svg" width="100%">
+                    </button>
                 </div>
             </div>
-        </div>
+        </div>       
     </script>
     <script type="text/template" id="templateSeriesPB">
-        <div class="row">
+        <div class="row position-relative">
             <div class="col-5 col-md-4 mx-auto mb-3">
                 <div class="mb-3">
                     <div class="position-relative">
@@ -162,7 +171,7 @@
                 </div>
             </div>
             <div class="col px-2 px-md-4">
-                <hr class="horizontal-divider">
+                <hr class="horizontal-divider" />
             </div>
             <div class="col-5 col-md-4 mx-auto mb-3">
                 <div class="mb-3">
@@ -171,13 +180,9 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-auto mx-auto">
-                    <button onclick="Prizbo.Index.RemoveInputForSeriesPB()" class="btn btn-danger btn-circle">
-                        <i class="fa fa-times"></i>
-                    </button>
-                </div>
-            </div>
+            <button onclick="Prizbo.Index.RemoveInputForSeriesPB()" class="position-absolute series-dismiss btn">
+                <img src="./images/cross.svg" width="100%">
+            </button>
         </div>
     </script>
 </body>

@@ -1,8 +1,8 @@
 ﻿@model IEnumerable<PrizeBondResult>
-@{ 
+@{
     var additionalData = ViewBag.SearchAdditionalResult;
 }
-<div class="row mt-60" id="pbSearchResult" data-additionalData="@additionalData">
+<div class="mt-60" id="pbSearchResult" data-additionalData="@additionalData">
     @if (Model.Count() > 0)
     {
         <div class="col-12">
@@ -60,6 +60,18 @@
                 </table>
             </div>
         </div>
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-4 mx-auto">
+                <div class="text-center mt-50">
+                    <div class="mt-50 d-flex">
+                        <a href="#"
+                           class="btn btn-warning rounded-pill btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                        <a href="#"
+                           class="btn btn-warning rounded-pill btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     }
     else
     {
@@ -74,8 +86,8 @@
             <div class="col-12 col-md-6 col-lg-4 mx-auto">
                 <div class="text-center mt-50">
                     <div class="mt-50 d-flex">
-                        <a href="#" class="btn btn-outline-dark btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
-                        <a href="#" class="btn btn-outline-dark btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
+                        <a href="#" class="btn btn-warning rounded-pill btn-block mb-3 mr-10 mt-0 font-caps">View List</a>
+                        <a href="#" class="btn btn-warning rounded-pill btn-block mb-3 ml-10 mt-0 font-caps">Next Draw</a>
                     </div>
                 </div>
             </div>
