@@ -8,6 +8,7 @@ using System.Data.Common;
 using System.Data;
 using System;
 using System.Globalization;
+using System.Linq;
 
 namespace Prizbo.Repositories
 {
@@ -22,7 +23,7 @@ namespace Prizbo.Repositories
         {
             // Create a data table object from list of prizeBondNumbers
             // (as a data table of User-Defined Table Type StringListTableType - see Sql Server)
-            var prizeBondNumbersDT = DataTableHelper.CreateStringListTable(prizeBondNumbers);
+            var prizeBondNumbersDT = DataTableHelper.CreateStringListTable(prizeBondNumbers.Distinct());
             List<PrizeBondResult> result = new List<PrizeBondResult>();
             List<PrizeBondResult> prizeBondDominationDrawResults= new List<PrizeBondResult>();
             SqlParameter[] parms = new SqlParameter[3];

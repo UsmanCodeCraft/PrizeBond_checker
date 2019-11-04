@@ -153,8 +153,8 @@
             <div class="mb-3">
                 <div class="position-relative">
                     <img src="./images/reactions/happy.svg" height="25" class="position-absolute reaction-icon" id="reaction-icon" data-reaction="happy">
-                    <input type="text" maxlength="6" placeholder="000000" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
-                    <button class="position-absolute multiple-dismiss btn">
+                    <input type="text" id="txtMultiple_<%= id %>" maxlength="6" placeholder="000000" data-multiple="true" data-search="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
+                    <button onclick="Prizbo.Index.RemoveInputForMultiplePB(this)" class="position-absolute multiple-dismiss btn">
                         <img src="./images/cross.svg" width="100%">
                     </button>
                 </div>
@@ -166,7 +166,7 @@
             <div class="col-5 col-md-4 mx-auto mb-3">
                 <div class="mb-3">
                     <div class="position-relative">
-                        <input type="text" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center">
+                        <input type="text" id="txtSeriesStart_<%= id %>" maxlength="6" placeholder="000000" data-search="true" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center">
                     </div>
                 </div>
             </div>
@@ -176,11 +176,11 @@
             <div class="col-5 col-md-4 mx-auto mb-3">
                 <div class="mb-3">
                     <div class="position-relative">
-                        <input type="text" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
+                        <input type="text" id="txtSeriesEnd_<%= id %>" maxlength="6" placeholder="000000" data-search="true" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
                     </div>
                 </div>
             </div>
-            <button onclick="Prizbo.Index.RemoveInputForSeriesPB()" class="position-absolute series-dismiss btn">
+            <button onclick="Prizbo.Index.RemoveInputForSeriesPB(this)" class="position-absolute series-dismiss btn">
                 <img src="./images/cross.svg" width="100%">
             </button>
         </div>

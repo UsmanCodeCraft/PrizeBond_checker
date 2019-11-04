@@ -13,8 +13,7 @@ namespace Prizbo.WebApp.Controllers
         public IDenominationManager DenominationManager { get; set; }
 
         public HomeController(IPrizeBondDrawResultManager prizeBondDrawResultManager,
-            IPrizeBondManager prizeBondManager,
-            IDenominationManager denominationManager)
+            IPrizeBondManager prizeBondManager, IDenominationManager denominationManager)
         {
             PrizeBondDrawResultManager = prizeBondDrawResultManager;
             PrizeBondManager = prizeBondManager;
@@ -41,18 +40,6 @@ namespace Prizbo.WebApp.Controllers
             ViewBag.SearchAdditionalResult = JsonConvert.SerializeObject(data.SearchDonminationDrawRecords);
             return PartialView(data.SearchDataResult);
         }
-
-        ///// <summary>
-        ///// Search Prize Bond
-        ///// </summary>
-        ///// <param name="denominationID">Prize bond denomination id</param>
-        ///// <param name="drawNumber">Prize bond draw number</param>
-        ///// <returns>Partial View of search result</returns>
-        //[HttpGet]
-        //public async Task<JsonResult> GetPrizeBondData(int denominationID, int drawNumber)
-        //{
-        //    return await PrizeBondDrawResultManager.SearchPrizeBondAsync(denominationID, drawNumber);
-        //}
 
         /// <summary>
         /// Get draw records for denominations 
