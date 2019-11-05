@@ -1,4 +1,4 @@
-﻿/// <reference path="../lib/jquery/dist/jquery.js" />
+/// <reference path="../lib/jquery/dist/jquery.js" />
 /// <reference path="../lib/underscore/underscore-min.js" />
 // Define namespace (global variable)
 if (typeof Prizbo == 'undefined' || !Prizbo) var Prizbo = {};
@@ -65,12 +65,9 @@ Prizbo.Index = {
 
         var isValidData = false;
 
-        if (typeof (listOfPrizeBond) == "object" && listOfPrizeBond.length != undefined)
-        {
-            for (var i = 0; i < listOfPrizeBond.length; i++)
-            {
-                if (listOfPrizeBond[i].length != 6 && isNaN(listOfPrizeBond[i]))
-                {
+        if (typeof (listOfPrizeBond) == "object" && listOfPrizeBond.length != undefined) {
+            for (var i = 0; i < listOfPrizeBond.length; i++) {
+                if (listOfPrizeBond[i].length != 6 && isNaN(listOfPrizeBond[i])) {
                     isValidData = false;
                     break;
                 }
@@ -86,12 +83,9 @@ Prizbo.Index = {
 
         var validData = [];
 
-        if (typeof (listOfPrizeBond) == "object" && listOfPrizeBond.length != undefined)
-        {
-            for (var i = 0; i < listOfPrizeBond.length; i++)
-            {
-                if (listOfPrizeBond[i].length == 6 && !isNaN(listOfPrizeBond[i]))
-                {
+        if (typeof (listOfPrizeBond) == "object" && listOfPrizeBond.length != undefined) {
+            for (var i = 0; i < listOfPrizeBond.length; i++) {
+                if (listOfPrizeBond[i].length == 6 && !isNaN(listOfPrizeBond[i])) {
                     validData.push(listOfPrizeBond[i]);
                 }
             }
@@ -389,12 +383,15 @@ Prizbo.Index = {
                 switch (Prizbo.Index._searchType) {
                     case Prizbo.Index._singleLang:
                         prizeBondNumbersRAW = Prizbo.Index.GetSinglePrizeBondNumber();
+                        Prizbo.Index._singleArrow.remove();
                         break;
                     case Prizbo.Index._multipleLang:
                         prizeBondNumbersRAW = Prizbo.Index.GetMultiplePrizeBondNumbers();
+                        Prizbo.Index._multipleArrow.remove();
                         break;
                     case Prizbo.Index._seriesLang:
                         prizeBondNumbersRAW = Prizbo.Index.GetSeriesPrizeBondNumbers();
+                        Prizbo.Index._seriesArrow.remove();
                         break;
                 }
 
@@ -404,7 +401,7 @@ Prizbo.Index = {
 
                 if (Prizbo.Index.SS.getItem(pbType + '-' + drawNumber) != null) {
                     var data = JSON.parse(Prizbo.Index.SS.getItem(pbType + '-' + drawNumber));
-                    var searhData = _.filter(data, function (item) {
+                    var searchData = _.filter(data, function (item) {
                         var foundData = _.find(prizeBondNumbers, function (obj) {
                             return obj == item.PrizeBondNumber;
                         });
@@ -414,40 +411,91 @@ Prizbo.Index = {
                         }
                     });
 
-                    if (searhData && searhData.length > 0) {
+                    if (searchData && searchData.length > 0) {
                         var template = $("#templateSearchSuccess").html();
-                        Prizbo.Index.UpdateSearchResultView(_.template(template, { prizebondResults: searhData }));
+                        Prizbo.Index.UpdateSearchResultView(_.template(template, { prizebondResults: searchData }));
                         Prizbo.Index._prizeBondFound = true;
 
-                        if (Prizbo.Index._searchType == 'single') {
-                            Prizbo.Index._pbSingleNumber.addClass("input-match");
-                            var smileyElem = Prizbo.Index._pbSingleNumber.prev();
-                            smileyElem[0].src = Prizbo.Index._pbMatchReaction;
-                        }
-                        else if (Prizbo.Index._searchType == 'multiple') {
-                            // get elem where number matches
-                            // update those elem color and smiley face
-                            var elems = $("*[data-multiple='true']");
-                            _.forEach(elems, function (elem) {
-                                var pbSearchNumber = elem.val();
-                                var foundData = _.find(searchData, function (obj) {
-                                    return obj == pbSearchNumber;
+                        switch (Prizbo.Index._searchType) {
+                            case 'single':
+                                Prizbo.Index._pbSingleNumber.addClass("input-match");
+                                var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+                                smileyElem[0].src = Prizbo.Index._pbMatchReaction;
+                                break;
+                            case 'multiple':
+                                // get elem where number matches
+                                // update those elem color and smiley face
+                                var elems = $("*[data-multiple='true']");
+                                Prizbo.Index._searchData = searchData;
+                                _.forEach(elems, function (elem) {
+                                    var pbSearchNumber = elem.value;
+                                    var foundData = _.find(Prizbo.Index._searchData, function (obj) {
+                                        return obj.PrizeBondNumber == pbSearchNumber;
+                                    });
+
+                                    if (foundData) {
+                                        $(elem).removeClass("input-nomatch");
+                                        $(elem).addClass("input-match");
+                                        var smileyElem = elem.previousElementSibling;
+                                        smileyElem.src = Prizbo.Index._pbMatchReaction;
+                                    }
+                                    else if (elem.value.length == 6) {
+                                        $(elem).addClass("input-nomatch");
+                                        $(elem).removeClass("input-match");
+                                        var smileyElem = elem.previousElementSibling;
+                                        smileyElem.src = Prizbo.Index._pbNotMatchReaction;
+                                    }
+                                    else {
+                                        $(elem).removeClass("input-nomatch");
+                                        $(elem).removeClass("input-match");
+                                    }
+
                                 });
-                                if (foundData) {
-                                    var simleyElem = elem.prev();
-                                    smileyElem[0].src = Prizbo.Index._pbMatchReaction;
-                                }
-                            });
+                                break;
                         }
                     }
                     else {
                         var template = $("#templateSearchFailure").html();
                         Prizbo.Index.UpdateSearchResultView(template);
 
-                        if (Prizbo.Index._searchType == 'single') {
-                            Prizbo.Index._pbSingleNumber.addClass("input-nomatch");
-                            var upsetElem = Prizbo.Index._pbSingleNumber.prev();
-                            upsetElem[0].src = Prizbo.Index._pbNotMatchReaction;
+                        switch (Prizbo.Index._searchType) {
+                            case 'single':
+                                Prizbo.Index._pbSingleNumber.addClass("input-nomatch");
+                                var upsetElem = Prizbo.Index._pbSingleNumber.prev();
+                                upsetElem[0].src = Prizbo.Index._pbNotMatchReaction;
+                                break;
+
+                            case 'multiple':
+                                // get elem where not number matches
+                                // update those elem color and smiley face
+                                var elems = $("*[data-multiple='true']");
+                                Prizbo.Index._searchData = searchData;
+
+                                _.forEach(elems, function (elem) {
+                                    var pbSearchNumber = elem.value;
+
+                                    var foundData = _.find(Prizbo.Index._searchData, function (obj) {
+                                        return obj.PrizeBondNumber != pbSearchNumber;
+                                    });
+
+                                    if (foundData) {
+                                        $(elem).removeClass("input-match");
+                                        $(elem).addClass("input-nomatch");
+                                        var smileyElem = elem.previousElementSibling;
+                                        smileyElem.src = Prizbo.Index._pbNotMatchReaction;
+                                    }
+                                    else if (elem.value.length == 6) {
+                                        $(elem).addClass("input-nomatch");
+                                        $(elem).removeClass("input-match");
+                                        var smileyElem = elem.previousElementSibling;
+                                        smileyElem.src = Prizbo.Index._pbNotMatchReaction;
+                                    }
+                                    else {
+                                        $(elem).removeClass("input-nomatch");
+                                        $(elem).removeClass("input-match");
+                                    }
+                                });
+                                break;
                         }
                     }
 
@@ -480,7 +528,6 @@ Prizbo.Index = {
                 }
             }
             else {
-                console.log(event);
                 if (Prizbo.Index._searchType == 'single') {
 
                     if (Prizbo.Index._pbSingleNumber.hasClass("input-match") || Prizbo.Index._pbSingleNumber.hasClass("input-nomatch")) {
@@ -492,11 +539,14 @@ Prizbo.Index = {
 
                     Prizbo.Index._singleArrow.remove();
                 }
-                else if (Prizbo.Index._searchType == 'multiple' && event.target.className.indexOf("input-match") != -1) {
+                else if (Prizbo.Index._searchType == 'multiple' && (event.target.className.indexOf("input-match") != -1 || event.target.className.indexOf("input-nomatch") != -1)) {
                     // get elem where number matches
                     // update those elem color and smiley face
-                    Prizbo.Index._pbSingleNumber.removeClass("input-match");
-                    var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+                    var element = $("#" + event.target.id);
+
+                    element.removeClass("input-match");
+                    element.removeClass("input-nomatch");
+                    var smileyElem = element.prev();
                     smileyElem[0].src = Prizbo.Index._pbHappyReaction;
                 }
             }
@@ -542,7 +592,7 @@ Prizbo.Index = {
             return /^\d*$/.test(value);
         });
 
-        $(".pbNumber").on("keyup",function (value) {
+        $(".pbNumber").on("keyup", function (value) {
             Prizbo.Index._searchType = $('ul#pbSearchOptions > li > label.active').text().toLowerCase();
 
             if ($(this).val().length > 1 && Prizbo.Index._searchType != 'single') {
