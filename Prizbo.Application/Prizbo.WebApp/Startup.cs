@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NetCore.AutoRegisterDi;
+using Prizbo.Caching;
 using Prizbo.Data;
 using Prizbo.Repositories;
 using Prizbo.Services;
@@ -48,8 +45,15 @@ namespace Prizbo.WebApp
               .Where(c => c.Name.EndsWith("Manager"))
               .AsPublicImplementedInterfaces(ServiceLifetime.Scoped);
 
+            var cacheAssemblyToScan = Assembly.GetAssembly(typeof(PrizeBondCache));
+            services.RegisterAssemblyPublicNonGenericClasses(cacheAssemblyToScan)
+              .Where(c => c.Name.EndsWith("Cache"))
+              .AsPublicImplementedInterfaces(ServiceLifetime.Scoped);
+
             services.AddScoped<DbContext, DataContext>();
-            
+
+            services.AddMemoryCache();
+            services.AddResponseCaching();
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
             services.AddAntiforgery();

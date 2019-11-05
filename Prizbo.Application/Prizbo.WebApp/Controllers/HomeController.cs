@@ -24,7 +24,7 @@ namespace Prizbo.WebApp.Controllers
         /// Landing page
         /// </summary>
         /// <returns>Landing page</returns>
-        [ResponseCache(Duration = 999999999, Location = ResponseCacheLocation.Any, NoStore = false)]
+        [ResponseCache(Duration = 86400, Location = ResponseCacheLocation.Any, NoStore = false, VaryByHeader = "User-Agent")]
         public async Task<IActionResult> Index() =>
             View(await PrizeBondManager.GetPageLoadDataAsync());
 
@@ -47,8 +47,8 @@ namespace Prizbo.WebApp.Controllers
         /// <param name="denominationID">Denomination ID</param>
         /// <returns>Partial View of drop down containing draw records</returns>
         [HttpGet]
-        [ResponseCache(Duration = 999999999, Location = ResponseCacheLocation.Any, NoStore = false)]
+        [ResponseCache(Duration = 86400, Location = ResponseCacheLocation.Any, NoStore = false)]
         public async Task<PartialViewResult> DenominationDraws([FromQuery] int denominationID) => 
-            PartialView(await DenominationManager.GetDominationDraws(denominationID));        
+            PartialView(await DenominationManager.GetDominationDrawsAsync(denominationID));        
     }
 }

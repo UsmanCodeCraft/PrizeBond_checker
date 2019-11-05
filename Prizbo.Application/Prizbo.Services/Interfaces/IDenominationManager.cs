@@ -6,6 +6,6 @@ namespace Prizbo.Services
 {
     public interface IDenominationManager : IManager<Prizbo.Entities.Denomination>
     {
-        Task<IEnumerable<PrizeBond>> GetDominationDraws(int denominationID);
+        Task<IEnumerable<PrizeBond>> GetDominationDrawsAsync(int denominationID);
     }
 }

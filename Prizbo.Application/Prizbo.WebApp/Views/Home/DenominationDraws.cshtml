@@ -4,7 +4,7 @@
 }
 @if (firstRecord != null)
 {
-    <a id="pbDrawsDDLItem" data-show-value="Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")" data-value="@firstRecord.DrawNumber" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
+    <a id="pbDrawsDDLItem" data-show-value="Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")" data-value="@firstRecord.DrawNumber" class="form-control w-100 d-flex align-items-center justify-content-between dropdown-toggle font-caps text-decoration-none text-dark" href="#" data-flip="false" role="button" data-iid="dropdownMenuLink" data-toggle="dropdown" data-offset="0,5" aria-haspopup="true" aria-expanded="false">
         Draw @firstRecord.DrawNumber - @firstRecord.DrawDate.ToString("dd MMMM yyyy")
     </a>
 }

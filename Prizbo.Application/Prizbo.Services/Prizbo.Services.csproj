@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netcoreapp2.2</TargetFramework>
@@ -9,6 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Prizbo.Caching\Prizbo.Caching.csproj" />
     <ProjectReference Include="..\Prizbo.Entities\Prizbo.Entities.csproj" />
     <ProjectReference Include="..\Prizbo.Models\Prizbo.Models.csproj" />
     <ProjectReference Include="..\Prizbo.Repositories\Prizbo.Repositories.csproj" />

@@ -13,7 +13,7 @@ namespace Prizbo.Repositories
 
         }
 
-        public async Task<IEnumerable<PrizeBond>> GetDominationDraws(int denominationID)
+        public async Task<IEnumerable<PrizeBond>> GetDominationDrawsAsync(int denominationID)
         {
             IQueryable<PrizeBond> query = this.context.Set<PrizeBond>();
             query = query.Where(s => s.DenominationID == denominationID);

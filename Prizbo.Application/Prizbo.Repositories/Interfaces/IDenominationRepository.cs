@@ -7,6 +7,6 @@ namespace Prizbo.Repositories
 {
     public interface IDenominationRepository : IGenericRepository<Denomination>
     {
-        Task<IEnumerable<PrizeBond>> GetDominationDraws(int denominationID);
+        Task<IEnumerable<PrizeBond>> GetDominationDrawsAsync(int denominationID);
     }
 }

@@ -1,45 +1,47 @@
 /*VARIABLES*/
 
 :root {
-  --primary: #18633e;
+    --primary: #046b52;
+    font-size: 18px;
 }
 
 /*FONTFACE*/
 
 @font-face {
-  font-family: 'Prizbo';
-  src: url('../fonts/Circular-Regular.otf');
-  font-style: normal;
-  font-weight: 400;
+    font-family: "Regular";
+    src: url("../fonts/r.otf");
+    font-style: normal;
+    font-weight: 400;
 }
 
 @font-face {
-  font-family: 'Prizbo';
-  src: url('../fonts/Circular-Bold.otf');
-  font-style: normal;
-  font-weight: bold;
+    font-family: "Regular";
+    src: url("../fonts/b.otf");
+    font-style: normal;
+    font-weight: bold;
 }
 
 @font-face {
-  font-family: 'Prizbo Caps';
-  src: url('../fonts/Circular-Regular.otf');
-  font-style: normal;
-  font-weight: 400;
+    font-family: "Bold";
+    src: url("../fonts/r.otf");
+    font-style: normal;
+    font-weight: 400;
 }
 
 @font-face {
-  font-family: 'Prizbo Caps';
-  src: url('../fonts/Circular-Bold.otf');
-  font-style: normal;
-  font-weight: bold;
+    font-family: "Bold";
+    src: url("../fonts/b.otf");
+    font-style: normal;
+    font-weight: bold;
 }
 
 /*RESET*/
 
 html,
 body {
-  font-family: "Circular Std", sans-serif;
-  scroll-behavior: smooth;
+    font-family: "Regular", sans-serif;
+    scroll-behavior: smooth;
+    font-display: swap;
 }
 
 main {
@@ -49,7 +51,7 @@ main {
 /*TYPOGRAPHY*/
 
 .font-caps {
-	font-family: 'Prizbo Caps', sans-serif;
+	font-family: "Bold", sans-serif;
 }
 
 .pulse {
@@ -100,7 +102,7 @@ main {
 }
 
 .custom-pill-radio::after {
-  content: '';
+  content: "";
   position: absolute;
   display: block;
   height: calc(100% - 20px);

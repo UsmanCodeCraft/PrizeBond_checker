@@ -14,7 +14,7 @@ namespace Prizbo.Repositories
 
         }
 
-        public async Task<List<Schedule>> GetSiblingSchedules()
+        public async Task<IEnumerable<Schedule>> GetSiblingSchedulesAsync()
         {
             var currentDate = DateTime.Now;
             IQueryable<Schedule> query;
@@ -38,7 +38,6 @@ namespace Prizbo.Repositories
             var all = await query.ToListAsync();
             var next = await nextQuery.ToListAsync();
             var prev = await prevQuery.ToListAsync();
-
 
             return await query.ToListAsync();
         }

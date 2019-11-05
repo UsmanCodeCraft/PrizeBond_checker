@@ -21,6 +21,7 @@
 
 
   <ItemGroup>
+    <ProjectReference Include="..\Prizbo.Caching\Prizbo.Caching.csproj" />
     <ProjectReference Include="..\Prizbo.Common\Prizbo.Common.csproj" />
     <ProjectReference Include="..\Prizbo.Data\Prizbo.Data.csproj" />
     <ProjectReference Include="..\Prizbo.Entities\Prizbo.Entities.csproj" />
