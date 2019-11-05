@@ -12,14 +12,14 @@ Post-Deployment Script Template
 
 SET IDENTITY_INSERT [dbo].[Cities] ON 
 
-INSERT INTO dbo.Cities(ID, Name) VALUES(1, 'Karachi');
-INSERT INTO dbo.Cities(ID, Name) VALUES(2, 'Peshawar');
-INSERT INTO dbo.Cities(ID, Name) VALUES(3, 'Quetta');
-INSERT INTO dbo.Cities(ID, Name) VALUES(4, 'Muzaffarabad');
-INSERT INTO dbo.Cities(ID, Name) VALUES(5, 'Hyderabad');
-INSERT INTO dbo.Cities(ID, Name) VALUES(6, 'Faisalabad');
-INSERT INTO dbo.Cities(ID, Name) VALUES(7, 'Lahore');
-INSERT INTO dbo.Cities(ID, Name) VALUES(8, 'Multan');
-INSERT INTO dbo.Cities(ID, Name) VALUES(9, 'Rawalpindi');
+INSERT INTO dbo.Cities(ID, Name) VALUES(1, 'Karachi', '/images/Karachi.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(2, 'Peshawar', '/images/Peshawar.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(3, 'Quetta', '/images/Quetta.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(4, 'Muzaffarabad', '/images/Muzaffarabad.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(5, 'Hyderabad', '/images/Hyderabad.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(6, 'Faisalabad', '/images/Faisalabad.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(7, 'Lahore', '/images/Lahore.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(8, 'Multan', '/images/Multan.png');
+INSERT INTO dbo.Cities(ID, Name) VALUES(9, 'Rawalpindi', '/images/Rawalpindi.png');
 
 SET IDENTITY_INSERT [dbo].[Cities] OFF

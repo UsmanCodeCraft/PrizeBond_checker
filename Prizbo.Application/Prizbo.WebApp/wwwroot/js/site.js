@@ -27,9 +27,11 @@ Prizbo.Index = {
     _denominationSearchURL: "/Home/DenominationDraws",
     _pbMatchReaction: "./images/reactions/match.svg",
     _pbHappyReaction: "./images/reactions/happy.svg",
+    _pbNotMatchReaction: "./images/reactions/sad.svg",
     _searchType: "",
     _prizeBondFound: false,
     _pbSingleNumber: null,
+    _singleArrow: null,
     _multipleArrow: null,
     _seriesArrow: null,
     _multipleLang: 'multiple',
@@ -441,6 +443,12 @@ Prizbo.Index = {
                     else {
                         var template = $("#templateSearchFailure").html();
                         Prizbo.Index.UpdateSearchResultView(template);
+
+                        if (Prizbo.Index._searchType == 'single') {
+                            Prizbo.Index._pbSingleNumber.addClass("input-nomatch");
+                            var upsetElem = Prizbo.Index._pbSingleNumber.prev();
+                            upsetElem[0].src = Prizbo.Index._pbNotMatchReaction;
+                        }
                     }
 
 
@@ -473,10 +481,16 @@ Prizbo.Index = {
             }
             else {
                 console.log(event);
-                if (Prizbo.Index._searchType == 'single' && Prizbo.Index._pbSingleNumber.hasClass("input-match")) {
-                    Prizbo.Index._pbSingleNumber.removeClass("input-match");
-                    var smileyElem = Prizbo.Index._pbSingleNumber.prev();
-                    smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+                if (Prizbo.Index._searchType == 'single') {
+
+                    if (Prizbo.Index._pbSingleNumber.hasClass("input-match") || Prizbo.Index._pbSingleNumber.hasClass("input-nomatch")) {
+                        Prizbo.Index._pbSingleNumber.removeClass("input-match");
+                        Prizbo.Index._pbSingleNumber.removeClass("input-nomatch");
+                        var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+                        smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+                    }
+
+                    Prizbo.Index._singleArrow.remove();
                 }
                 else if (Prizbo.Index._searchType == 'multiple' && event.target.className.indexOf("input-match") != -1) {
                     // get elem where number matches
@@ -521,6 +535,7 @@ Prizbo.Index = {
         Prizbo.Index._pbSingleNumber.focus();
         Prizbo.Index._multipleArrow = $("#multipleArrow");
         Prizbo.Index._seriesArrow = $("#seriesArrow");
+        Prizbo.Index._singleArrow = $("#singleArrow");
 
         // Restrict input to digits by using a regular expression filter.
         $(".pbNumber").inputFilter(function (value) {

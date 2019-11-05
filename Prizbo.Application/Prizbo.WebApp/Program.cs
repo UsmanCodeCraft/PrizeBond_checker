@@ -18,9 +18,11 @@ namespace Prizbo.WebApp
         }
 
         public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-            WebHost.CreateDefaultBuilder(args)
+            WebHost.CreateDefaultBuilder(args)                
+                .ConfigureLogging(d=>d.AddConsole())
                 .CaptureStartupErrors(true)
                 .UseSetting("detailedErrors", "true")
+                .UseKestrel()
                 .UseIISIntegration()
                 .UseStartup<Startup>();
     }

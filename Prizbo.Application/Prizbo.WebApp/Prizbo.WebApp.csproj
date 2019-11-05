@@ -29,9 +29,5 @@
     <ProjectReference Include="..\Prizbo.Models\Prizbo.Models.csproj" />
     <ProjectReference Include="..\Prizbo.Services\Prizbo.Services.csproj" />
   </ItemGroup>
-
-  <ItemGroup>
-    <None Include="web.config" CopyToPublishDirectory="Always" />
-  </ItemGroup>
   
 </Project>
