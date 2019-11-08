@@ -86,10 +86,6 @@ Prizbo.Index = {
     },
 
     GetValidData: function (listOfPrizeBond) {
-
-        //var validData = [];
-        //var isValidData = true;
-
         var returnObj = { isValid: true, data: [] };
 
         if (Prizbo.Index._searchType != Prizbo.Index._seriesLang) {
@@ -118,23 +114,11 @@ Prizbo.Index = {
                 for (var i = start.val(); i <= end.val(); i++)
                 {
                     var j = _.clone(i.toString());
-                    if (j.length < 6) {
-                        if (j.length == 5) {
-                            j = "0" + i;
-                        }
-                        else if (j.length == 4) {
-                            j = "00" + i;
-                        }
-                        else if (j.length == 3) {
-                            j = "000" + i;
-                        }
-                        else if (j.length == 2) {
-                            j = "0000" + i;
-                        }
-                        else if (j.length == 1) {
-                            j = "00000" + i;
-                        }
+
+                    while (j.length < 6) {
+                        j = "0" + j;
                     }
+
                     returnObj.data.push(j);
                 }
             });
@@ -288,29 +272,24 @@ Prizbo.Index = {
                     var res = xhr.responseText;
 
                     if (res && res.charAt(0) == '{') {
-                        //var err = JSON.parseWithDate(res);
                         err = jQuery.parseJSON(res);
                     }
 
                     if (!err) {
                         if (xhr.status && xhr.status != 200) {
-                            //err = new CallbackException(xhr.status + " " + xhr.statusText);
                             err.message = xhr.status + " " + xhr.statusText;
                         }
                         else {
-                            //err = new CallbackException("Callback Error: " + status);
                             err.message = "Callback Error: " + status;
                         }
 
                         err.detail = res;
                     }
 
-                    // If status is 401:  Unauthorized, then reload page
                     if (xhr.status && xhr.status == 401) {
                         window.location.reload(true);
                     }
 
-                    // If status is 500, then display error
                     if (xhr.status && xhr.status == 500) {
                         console.error('An error occurred: \n\n' + err.Message + '\n\nPlease notify development.');
                     }
@@ -345,17 +324,14 @@ Prizbo.Index = {
                     var res = xhr.responseText;
 
                     if (res && res.charAt(0) == '{') {
-                        //var err = JSON.parseWithDate(res);
                         err = jQuery.parseJSON(res);
                     }
 
                     if (!err) {
                         if (xhr.status && xhr.status != 200) {
-                            //err = new CallbackException(xhr.status + " " + xhr.statusText);
                             err.message = xhr.status + " " + xhr.statusText;
                         }
                         else {
-                            //err = new CallbackException("Callback Error: " + status);
                             err.message = "Callback Error: " + status;
                         }
 

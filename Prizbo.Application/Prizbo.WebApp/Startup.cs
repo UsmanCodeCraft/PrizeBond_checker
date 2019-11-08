@@ -4,6 +4,7 @@ using AutoMapper;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -51,6 +52,12 @@ namespace Prizbo.WebApp
               .AsPublicImplementedInterfaces(ServiceLifetime.Scoped);
 
             services.AddScoped<DbContext, DataContext>();
+
+            services.Configure<FormOptions>(opt =>
+            {
+                opt.ValueCountLimit = 999999; // 999999 items max
+                opt.ValueLengthLimit = 1024 * 1024 * 100; // 100MB max length form data
+            });
 
             services.AddMemoryCache();
             services.AddResponseCaching();
