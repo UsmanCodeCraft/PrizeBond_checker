@@ -41,7 +41,10 @@ Prizbo.Index = {
     AddInputForMultiplePB: function () {
         Prizbo.Index._searchType = Prizbo.Index._multipleLang;
         Prizbo.Index.RemoveArrowIcon();
-        $("#divMultiplePB").append(_.template($("#templateMultiplePB").html(), { id: (new Date().getTime()) }));
+        var template = $("#templateMultiplePB").html();
+        var elemId = new Date().getTime();
+        var compiled = _.template(template);
+        $("#divMultiplePB").append(compiled({ eid: elemId }));
         // Restrict input to digits by using a regular expression filter.
         $(".pbNumber").inputFilter(function (value) {
             return /^\d*$/.test(value);
@@ -52,7 +55,10 @@ Prizbo.Index = {
     AddInputForSeriesPB: function () {
         Prizbo.Index._searchType = Prizbo.Index._seriesLang;
         Prizbo.Index.RemoveArrowIcon();
-        $("#divSeriesPB").append(_.template($("#templateSeriesPB").html(), { id: (new Date().getTime()) }));
+        var template = $("#templateSeriesPB").html();
+        var elemId = new Date().getTime();
+        var compiled = _.template(template);
+        $("#divSeriesPB").append(compiled({ eid: elemId }));
         // Restrict input to digits by using a regular expression filter.
         $(".pbNumber").inputFilter(function (value) {
             return /^\d*$/.test(value);
@@ -81,17 +87,61 @@ Prizbo.Index = {
 
     GetValidData: function (listOfPrizeBond) {
 
-        var validData = [];
+        //var validData = [];
+        //var isValidData = true;
 
-        if (typeof (listOfPrizeBond) == "object" && listOfPrizeBond.length != undefined) {
-            for (var i = 0; i < listOfPrizeBond.length; i++) {
-                if (listOfPrizeBond[i].length == 6 && !isNaN(listOfPrizeBond[i])) {
-                    validData.push(listOfPrizeBond[i]);
+        var returnObj = { isValid: true, data: [] };
+
+        if (Prizbo.Index._searchType != Prizbo.Index._seriesLang) {
+            if (typeof (listOfPrizeBond) == "object" && listOfPrizeBond.length != undefined) {
+                for (var i = 0; i < listOfPrizeBond.length; i++) {
+                    if (listOfPrizeBond[i].length == 6 && !isNaN(listOfPrizeBond[i])) {
+                        returnObj.data.push(listOfPrizeBond[i]);
+                    }
                 }
             }
         }
+        else {
+            var series = $("[id^= 'txtSeriesStart_']");
 
-        return validData;
+            _.each(series, function (single) {
+                var id = single.id.split("_")[1];
+                var start = $("#txtSeriesStart_" + id);
+                var end = $("#txtSeriesEnd_" + id);
+
+                if (start.val() > end.val()) {
+                    alert("series start number should be greater than series end");
+                    returnObj.isValid = false;
+                    return returnObj;
+                }
+
+                for (var i = start.val(); i <= end.val(); i++)
+                {
+                    var j = _.clone(i.toString());
+                    if (j.length < 6) {
+                        if (j.length == 5) {
+                            j = "0" + i;
+                        }
+                        else if (j.length == 4) {
+                            j = "00" + i;
+                        }
+                        else if (j.length == 3) {
+                            j = "000" + i;
+                        }
+                        else if (j.length == 2) {
+                            j = "0000" + i;
+                        }
+                        else if (j.length == 1) {
+                            j = "00000" + i;
+                        }
+                    }
+                    returnObj.data.push(j);
+                }
+            });
+
+        }
+
+        return returnObj;
     },
 
     SearchForSinglePB: function () {
@@ -395,7 +445,14 @@ Prizbo.Index = {
                         break;
                 }
 
-                var prizeBondNumbers = Prizbo.Index.GetValidData(prizeBondNumbersRAW);
+                var json = Prizbo.Index.GetValidData(prizeBondNumbersRAW);
+
+                if (!json.isValid) {
+                    console.log(json.isValid);
+                    return;
+                }
+
+                var prizeBondNumbers = json.data;
                 var pbType = $("#pbType").attr("data-value"),
                     drawNumber = $("#pbDrawsDDLItem").attr("data-value");
 
@@ -413,7 +470,8 @@ Prizbo.Index = {
 
                     if (searchData && searchData.length > 0) {
                         var template = $("#templateSearchSuccess").html();
-                        Prizbo.Index.UpdateSearchResultView(_.template(template, { prizebondResults: searchData }));
+                        var compiled = _.template(template);
+                        Prizbo.Index.UpdateSearchResultView(compiled({ prizebondResults: searchData }));
                         Prizbo.Index._prizeBondFound = true;
 
                         switch (Prizbo.Index._searchType) {

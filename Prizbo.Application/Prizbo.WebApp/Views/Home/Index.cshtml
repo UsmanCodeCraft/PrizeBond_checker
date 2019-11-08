@@ -123,7 +123,7 @@
                                         <div class="col-5 col-md-4 mx-auto mb-3">
                                             <div class="mb-3">
                                                 <div class="position-relative">
-                                                    <input type="text" id="txtSeriesStart_1" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
+                                                    <input type="text" id="txtSeriesStart_1" maxlength="6" placeholder="000000" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                                 </div>
                                             </div>
                                             <div class="text-center" id="seriesArrow">
@@ -137,7 +137,7 @@
                                         <div class="col-5 col-md-4 mx-auto mb-3">
                                             <div class="mb-3">
                                                 <div class="position-relative">
-                                                    <input type="text" id="txtSeriesEnd_1" maxlength="6" placeholder="000000" data-search="true" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold text-center pbNumber">
+                                                    <input type="text" id="txtSeriesEnd_1" maxlength="6" placeholder="000000" data-search="true" data-series="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                                 </div>
                                             </div>
                                         </div>
@@ -177,17 +177,21 @@
                     <a href="#" class="text-dec-none">
                         <div class="card">
                             <div class="card-body p-3 position-relative">
-                                @{
-                                    var formatted = prev.Denomination.Value.ToString("C0", new CultureInfo("ur-PK"));
-                                }
-                                <h5 class="card-title font-weight-bold">@formatted</h5>
-                                <h6 class="card-subtitle mb-3 fs-16">@prev.Date.ToString("dd MMMM yyyy")</h6>
-                                <p class="mb-0 m-0 text-muted fs-16 font-weight-light">Draw @prev.DrawNumber - @prev.City.Name</p>
-                                <div class="position-absolute card-footer-right text-right">
-                                    <img src="@prev.City.ImageURL" height="46" />
-                                    @*<p class="m-0 text-muted fs-16 font-weight-light">
-                                        @prev.City.Name
-                                    </p>*@
+                                <div class="row">
+                                    <div class="col-8">
+                                        @{
+                                            var formatted = prev.Denomination.Value.ToString("C0", new CultureInfo("ur-PK"));
+                                        }
+                                        <h5 class="card-title font-weight-bold">@formatted</h5>
+                                        <h6 class="card-subtitle mb-3 fs-16">@prev.Date.ToString("dd MMMM yyyy")</h6>
+                                        <p class="mb-0 m-0 text-muted fs-16 font-weight-light">Draw @prev.DrawNumber - @prev.City.Name</p>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="position-absolute card-footer-right text-right">
+                                            <img src="@prev.City.ImageURL" height="46" />
+                                            @*<p class="m-0 text-muted fs-16 font-weight-light"> @prev.City.Name </p>*@
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -220,17 +224,21 @@
                     <a href="#" class="text-dec-none">
                         <div class="card locked">
                             <div class="card-body p-3 position-relative">
-                                @{
-                                    var formatted = next.Denomination.Value.ToString("c0", new CultureInfo("ur-PK"));
-                                }
-                                <h5 class="card-title font-weight-bold">@formatted</h5>
-                                <h6 class="card-subtitle mb-3 fs-16">@next.Date.ToString("dd MMMM yyyy")</h6>
-                                <p class="mb-0 m-0 text-muted fs-16 font-weight-light">Draw @next.DrawNumber - @next.City.Name</p>
-                                <div class="position-absolute card-footer-right text-right">
-                                    <img src="@next.City.ImageURL" height="46" />
-                                    @*<p class="m-0 text-muted fs-16 font-weight-light">
-                                        @next.City.Name
-                                    </p>*@
+                                <div class="row">
+                                    <div class="col-8">
+                                        @{
+                                            var formatted = next.Denomination.Value.ToString("c0", new CultureInfo("ur-PK"));
+                                        }
+                                        <h5 class="card-title font-weight-bold">@formatted</h5>
+                                        <h6 class="card-subtitle mb-3 fs-16">@next.Date.ToString("dd MMMM yyyy")</h6>
+                                        <p class="mb-0 m-0 text-muted fs-16 font-weight-light">Draw @next.DrawNumber - @next.City.Name</p>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="position-absolute card-footer-right text-right">
+                                            <img src="@next.City.ImageURL" height="46" />
+                                            @*<p class="m-0 text-muted fs-16 font-weight-light">                    @next.City.Name                </p>*@
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
