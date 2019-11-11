@@ -1,5 +1,6 @@
 /// <reference path="../lib/jquery/dist/jquery.js" />
 /// <reference path="../lib/underscore/underscore-min.js" />
+/// <reference path="../lib/lokijs/lokijs.min.js" />
 // Define namespace (global variable)
 if (typeof Prizbo == 'undefined' || !Prizbo) var Prizbo = {};
 
@@ -37,6 +38,7 @@ Prizbo.Index = {
     _multipleLang: 'multiple',
     _seriesLang: 'series',
     _singleLang: 'single',
+    _lokiDB: null,
 
     AddInputForMultiplePB: function () {
         Prizbo.Index._searchType = Prizbo.Index._multipleLang;
@@ -126,6 +128,20 @@ Prizbo.Index = {
         }
 
         return returnObj;
+    },
+
+    GetSeriesStartEndData: function () {
+        var returnArray = [];
+        var series = $("[id^= 'txtSeriesStart_']");
+
+        _.each(series, function (single) {
+            var id = single.id.split("_")[1];
+            var start = $("#txtSeriesStart_" + id).val();
+            var end = $("#txtSeriesEnd_" + id).val();
+            returnArray.push({ seriesStartNumber: start, seriesEndNumber: end });
+        });
+
+        return returnArray;
     },
 
     SearchForSinglePB: function () {
@@ -397,194 +413,258 @@ Prizbo.Index = {
     SubscribeToPBNumberControl: function () {
         $("*[data-search='true']").on("keyup", function (event) {
             if ($(this).val().length == 6) {
-                // Sudo:
-                // check which prize bond search type is selected
-                // gather data from input tags
-                // check if that denomination and draw number exits in the array
-                // call search API
+                Prizbo.Index.SearchPBNumbers();
+            }
+            else {
+                Prizbo.Index.ClearResultSet();
+            }
+        });
+    },
 
-                Prizbo.Index._searchType = $('ul#pbSearchOptions > li > label.active').text().toLowerCase();
-                var prizeBondNumbersRAW = [];
+    SearchPBNumbers: function () {
+        // Sudo:
+        // check which prize bond search type is selected
+        // gather data from input tags
+        // check if that denomination and draw number exits in the array
+        // call search API
 
-                switch (Prizbo.Index._searchType) {
-                    case Prizbo.Index._singleLang:
-                        prizeBondNumbersRAW = Prizbo.Index.GetSinglePrizeBondNumber();
-                        Prizbo.Index._singleArrow.remove();
-                        break;
-                    case Prizbo.Index._multipleLang:
-                        prizeBondNumbersRAW = Prizbo.Index.GetMultiplePrizeBondNumbers();
-                        Prizbo.Index._multipleArrow.remove();
-                        break;
-                    case Prizbo.Index._seriesLang:
-                        prizeBondNumbersRAW = Prizbo.Index.GetSeriesPrizeBondNumbers();
-                        Prizbo.Index._seriesArrow.remove();
-                        break;
-                }
+        Prizbo.Index._searchType = $('ul#pbSearchOptions > li > label.active').text().toLowerCase();
+        var prizeBondNumbersRAW = [];
 
-                var json = Prizbo.Index.GetValidData(prizeBondNumbersRAW);
+        switch (Prizbo.Index._searchType) {
+            case Prizbo.Index._singleLang:
+                prizeBondNumbersRAW = Prizbo.Index.GetSinglePrizeBondNumber();
+                Prizbo.Index._singleArrow.remove();
+                break;
+            case Prizbo.Index._multipleLang:
+                prizeBondNumbersRAW = Prizbo.Index.GetMultiplePrizeBondNumbers();
+                Prizbo.Index._multipleArrow.remove();
+                break;
+            case Prizbo.Index._seriesLang:
+                prizeBondNumbersRAW = Prizbo.Index.GetSeriesPrizeBondNumbers();
+                Prizbo.Index._seriesArrow.remove();
+                break;
+        }
 
-                if (!json.isValid) {
-                    console.log(json.isValid);
-                    return;
-                }
+        var json = Prizbo.Index.GetValidData(prizeBondNumbersRAW);
 
-                var prizeBondNumbers = json.data;
-                var pbType = $("#pbType").attr("data-value"),
-                    drawNumber = $("#pbDrawsDDLItem").attr("data-value");
+        if (!json.isValid) {
+            console.log(json.isValid);
+            return;
+        }
 
-                if (Prizbo.Index.SS.getItem(pbType + '-' + drawNumber) != null) {
-                    var data = JSON.parse(Prizbo.Index.SS.getItem(pbType + '-' + drawNumber));
-                    var searchData = _.filter(data, function (item) {
-                        var foundData = _.find(prizeBondNumbers, function (obj) {
-                            return obj == item.PrizeBondNumber;
-                        });
+        var prizeBondNumbers = json.data;
+        var pbType = $("#pbType").attr("data-value"),
+            drawNumber = $("#pbDrawsDDLItem").attr("data-value");
+        var key = pbType + '-' + drawNumber;
 
-                        if (foundData) {
-                            return item;
-                        }
-                    });
+        if (Prizbo.Index.SS.getItem(key) != null) {
+            var pbSSData = JSON.parse(Prizbo.Index.SS.getItem(key));
+            var searchData = [];
 
-                    if (searchData && searchData.length > 0) {
-                        var template = $("#templateSearchSuccess").html();
-                        var compiled = _.template(template);
-                        Prizbo.Index.UpdateSearchResultView(compiled({ prizebondResults: searchData }));
-                        Prizbo.Index._prizeBondFound = true;
+            if (Prizbo.Index._lokiDB.getCollection(key) == null) {
+                var coll = Prizbo.Index._lokiDB.addCollection(key);
+                coll.insert(pbSSData);
+            }
 
-                        switch (Prizbo.Index._searchType) {
-                            case 'single':
-                                Prizbo.Index._pbSingleNumber.addClass("input-match");
-                                var smileyElem = Prizbo.Index._pbSingleNumber.prev();
-                                smileyElem[0].src = Prizbo.Index._pbMatchReaction;
-                                break;
-                            case 'multiple':
-                                // get elem where number matches
-                                // update those elem color and smiley face
-                                var elems = $("*[data-multiple='true']");
-                                Prizbo.Index._searchData = searchData;
-                                _.forEach(elems, function (elem) {
-                                    var pbSearchNumber = elem.value;
-                                    var foundData = _.find(Prizbo.Index._searchData, function (obj) {
-                                        return obj.PrizeBondNumber == pbSearchNumber;
-                                    });
+            Prizbo.Index.tempCollection = Prizbo.Index._lokiDB.getCollection(key);
 
-                                    if (foundData) {
-                                        $(elem).removeClass("input-nomatch");
-                                        $(elem).addClass("input-match");
-                                        var smileyElem = elem.previousElementSibling;
-                                        smileyElem.src = Prizbo.Index._pbMatchReaction;
-                                    }
-                                    else if (elem.value.length == 6) {
-                                        $(elem).addClass("input-nomatch");
-                                        $(elem).removeClass("input-match");
-                                        var smileyElem = elem.previousElementSibling;
-                                        smileyElem.src = Prizbo.Index._pbNotMatchReaction;
-                                    }
-                                    else {
-                                        $(elem).removeClass("input-nomatch");
-                                        $(elem).removeClass("input-match");
-                                    }
+            if (Prizbo.Index._searchType == Prizbo.Index._seriesLang) {
 
-                                });
-                                break;
-                        }
+                var seriesData = Prizbo.Index.GetSeriesStartEndData();
+                Prizbo.Index.tempSearchData = [];
+
+                _.each(seriesData, function (obj) {
+                    var dbData = Prizbo.Index.tempCollection.where(function (data) { return data.PrizeBondNumber >= obj.seriesStartNumber && data.PrizeBondNumber <= obj.seriesEndNumber; });
+                    Prizbo.Index.tempSearchData.push(dbData);
+                });
+
+                if (Prizbo.Index.tempSearchData && Prizbo.Index.tempSearchData.length > 0) {
+                    for (var i = 0; i < Prizbo.Index.tempSearchData.length; i++) {
+                        for (var j = 0; j < Prizbo.Index.tempSearchData[i].length; j++)
+                            searchData.push(Prizbo.Index.tempSearchData[i][j]);
                     }
-                    else {
-                        var template = $("#templateSearchFailure").html();
-                        Prizbo.Index.UpdateSearchResultView(template);
-
-                        switch (Prizbo.Index._searchType) {
-                            case 'single':
-                                Prizbo.Index._pbSingleNumber.addClass("input-nomatch");
-                                var upsetElem = Prizbo.Index._pbSingleNumber.prev();
-                                upsetElem[0].src = Prizbo.Index._pbNotMatchReaction;
-                                break;
-
-                            case 'multiple':
-                                // get elem where not number matches
-                                // update those elem color and smiley face
-                                var elems = $("*[data-multiple='true']");
-                                Prizbo.Index._searchData = searchData;
-
-                                _.forEach(elems, function (elem) {
-                                    var pbSearchNumber = elem.value;
-
-                                    var foundData = _.find(Prizbo.Index._searchData, function (obj) {
-                                        return obj.PrizeBondNumber != pbSearchNumber;
-                                    });
-
-                                    if (foundData) {
-                                        $(elem).removeClass("input-match");
-                                        $(elem).addClass("input-nomatch");
-                                        var smileyElem = elem.previousElementSibling;
-                                        smileyElem.src = Prizbo.Index._pbNotMatchReaction;
-                                    }
-                                    else if (elem.value.length == 6) {
-                                        $(elem).addClass("input-nomatch");
-                                        $(elem).removeClass("input-match");
-                                        var smileyElem = elem.previousElementSibling;
-                                        smileyElem.src = Prizbo.Index._pbNotMatchReaction;
-                                    }
-                                    else {
-                                        $(elem).removeClass("input-nomatch");
-                                        $(elem).removeClass("input-match");
-                                    }
-                                });
-                                break;
-                        }
-                    }
-
-
-                }
-                else {
-                    const data = {
-                        DenominationID: pbType,
-                        DrawNumber: drawNumber,
-                        PrizeBondNumbers: prizeBondNumbers
-                    };
-
-                    Prizbo.Index.PostAJAXRequest(
-                        Prizbo.Index._prizeBondSearchURL,
-                        data,
-                        function (result, context) {
-                            Prizbo.Index.UpdateSearchResultView(result);
-                            var pbType = $("#pbType").attr("data-value"),
-                                drawNumber = $("#pbDrawsDDLItem").attr("data-value");
-                            Prizbo.Index.SS.setItem(pbType + '-' + drawNumber, $("#pbSearchResult").attr("data-additionalData"));
-                            $("#pbSearchResult").removeAttr("data-additionalData");
-                        },
-                        function (error) {
-
-                        },
-                        function (xhr, status, context) {
-
-                        },
-                    );
                 }
             }
             else {
-                if (Prizbo.Index._searchType == 'single') {
+                searchData = Prizbo.Index.tempCollection.find({ 'PrizeBondNumber': { $in: prizeBondNumbers } });
+                /*searchData = _.filter(pbSSData, function (item) {
+                    var foundData = _.find(prizeBondNumbers, function (obj) {
+                        return obj == item.PrizeBondNumber;
+                    });
 
-                    if (Prizbo.Index._pbSingleNumber.hasClass("input-match") || Prizbo.Index._pbSingleNumber.hasClass("input-nomatch")) {
-                        Prizbo.Index._pbSingleNumber.removeClass("input-match");
-                        Prizbo.Index._pbSingleNumber.removeClass("input-nomatch");
-                        var smileyElem = Prizbo.Index._pbSingleNumber.prev();
-                        smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+                    if (foundData) {
+                        return item;
                     }
+                });*/
+            }
 
-                    Prizbo.Index._singleArrow.remove();
-                }
-                else if (Prizbo.Index._searchType == 'multiple' && (event.target.className.indexOf("input-match") != -1 || event.target.className.indexOf("input-nomatch") != -1)) {
-                    // get elem where number matches
-                    // update those elem color and smiley face
-                    var element = $("#" + event.target.id);
+            if (searchData && searchData.length > 0) {
+                var template = $("#templateSearchSuccess").html();
+                var compiled = _.template(template);
+                Prizbo.Index.UpdateSearchResultView(compiled({ prizebondResults: searchData }));
+                Prizbo.Index._prizeBondFound = true;
 
-                    element.removeClass("input-match");
-                    element.removeClass("input-nomatch");
-                    var smileyElem = element.prev();
-                    smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+                switch (Prizbo.Index._searchType) {
+                    case 'single':
+                        Prizbo.Index._pbSingleNumber.addClass("input-match");
+                        var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+                        smileyElem[0].src = Prizbo.Index._pbMatchReaction;
+                        break;
+                    case 'multiple':
+                        // get elem where number matches
+                        // update those elem color and smiley face
+                        var elems = $("*[data-multiple='true']");
+                        Prizbo.Index._searchData = searchData;
+                        _.forEach(elems, function (elem) {
+                            var pbSearchNumber = elem.value;
+                            var foundData = _.find(Prizbo.Index._searchData, function (obj) {
+                                return obj.PrizeBondNumber == pbSearchNumber;
+                            });
+
+                            if (foundData) {
+                                $(elem).removeClass("input-nomatch");
+                                $(elem).addClass("input-match");
+                                var smileyElem = elem.previousElementSibling;
+                                smileyElem.src = Prizbo.Index._pbMatchReaction;
+                            }
+                            else if (elem.value.length == 6) {
+                                $(elem).addClass("input-nomatch");
+                                $(elem).removeClass("input-match");
+                                var smileyElem = elem.previousElementSibling;
+                                smileyElem.src = Prizbo.Index._pbNotMatchReaction;
+                            }
+                            else {
+                                $(elem).removeClass("input-nomatch");
+                                $(elem).removeClass("input-match");
+                            }
+
+                        });
+                        break;
                 }
             }
-        });
+            else {
+                var template = $("#templateSearchFailure").html();
+                Prizbo.Index.UpdateSearchResultView(template);
+
+                switch (Prizbo.Index._searchType) {
+                    case 'single':
+                        Prizbo.Index._pbSingleNumber.addClass("input-nomatch");
+                        var upsetElem = Prizbo.Index._pbSingleNumber.prev();
+                        upsetElem[0].src = Prizbo.Index._pbNotMatchReaction;
+                        break;
+
+                    case 'multiple':
+                        // get elem where not number matches
+                        // update those elem color and smiley face
+                        var elems = $("*[data-multiple='true']");
+                        Prizbo.Index._searchData = searchData;
+
+                        _.forEach(elems, function (elem) {
+                            var pbSearchNumber = elem.value;
+
+                            var foundData = _.find(Prizbo.Index._searchData, function (obj) {
+                                return obj.PrizeBondNumber != pbSearchNumber;
+                            });
+
+                            if (foundData) {
+                                $(elem).removeClass("input-match");
+                                $(elem).addClass("input-nomatch");
+                                var smileyElem = elem.previousElementSibling;
+                                smileyElem.src = Prizbo.Index._pbNotMatchReaction;
+                            }
+                            else if (elem.value.length == 6) {
+                                $(elem).addClass("input-nomatch");
+                                $(elem).removeClass("input-match");
+                                var smileyElem = elem.previousElementSibling;
+                                smileyElem.src = Prizbo.Index._pbNotMatchReaction;
+                            }
+                            else {
+                                $(elem).removeClass("input-nomatch");
+                                $(elem).removeClass("input-match");
+                            }
+                        });
+                        break;
+                }
+            }
+
+
+        }
+        else {
+            const data = {
+                DenominationID: pbType,
+                DrawNumber: drawNumber,
+                PrizeBondNumbers: prizeBondNumbers
+            };
+
+            Prizbo.Index.PostAJAXRequest(
+                Prizbo.Index._prizeBondSearchURL,
+                data,
+                function (result, context) {
+                    $("[id = pbSearchResult]").removeAttr("id");
+                    Prizbo.Index.UpdateSearchResultView(result);
+
+                    var found = $("#pbSearchResult").attr("data-foundforpbnumber") > 0;
+                    var className = (found) ? "input-match" : "input-nomatch",
+                        reaction = (found) ? Prizbo.Index._pbMatchReaction : Prizbo.Index._pbNotMatchReaction;
+
+                    var pbType = $("#pbType").attr("data-value"),
+                        drawNumber = $("#pbDrawsDDLItem").attr("data-value");
+                    Prizbo.Index.SS.setItem(pbType + '-' + drawNumber, $("#pbSearchResult").attr("data-additionalData"));
+
+                    var pbCollection = Prizbo.Index._lokiDB.addCollection(pbType + '-' + drawNumber);
+                    pbCollection.insert(JSON.parse($("#pbSearchResult").attr("data-additionalData")));
+
+                    $("#pbSearchResult").removeAttr("data-additionalData");
+                    $("#pbSearchResult").removeAttr("data-foundforpbnumber");
+
+                    switch (Prizbo.Index._searchType) {
+                        case Prizbo.Index._singleLang:
+                            Prizbo.Index._pbSingleNumber.addClass(className);
+                            var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+                            smileyElem[0].src = reaction;
+                            break;
+                        case Prizbo.Index._multipleLang:
+                            Prizbo.Index.SearchPBNumbers();
+                            break;
+                    }
+                },
+                function (error) {
+
+                },
+                function (xhr, status, context) {
+
+                },
+            );
+        }
+
+    },
+
+    ClearResultSet: function () {
+        if (Prizbo.Index._searchType == 'single') {
+
+            if (Prizbo.Index._pbSingleNumber.hasClass("input-match") || Prizbo.Index._pbSingleNumber.hasClass("input-nomatch")) {
+                Prizbo.Index._pbSingleNumber.removeClass("input-match");
+                Prizbo.Index._pbSingleNumber.removeClass("input-nomatch");
+                var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+                smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+            }
+
+            Prizbo.Index._singleArrow.remove();
+            $("#pbSingleDrawResult").empty();
+        }
+        else if (Prizbo.Index._searchType == 'multiple' && (event.target.className.indexOf("input-match") != -1 || event.target.className.indexOf("input-nomatch") != -1)) {
+            // get elem where number matches
+            // update those elem color and smiley face
+            var element = $("#" + event.target.id);
+
+            element.removeClass("input-match");
+            element.removeClass("input-nomatch");
+            var smileyElem = element.prev();
+            smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+
+            $("#pbMultipleDrawResult").empty();
+        }
     },
 
     RemoveInputForSeriesPB: function (elem) {
@@ -593,6 +673,7 @@ Prizbo.Index = {
 
     RemoveInputForMultiplePB: function (elem) {
         $(elem).parent().parent().parent().remove();
+        Prizbo.Index.SearchPBNumbers();
     },
 
     RemoveArrowIcon: function () {
@@ -638,6 +719,8 @@ Prizbo.Index = {
         Prizbo.Index.SS = sessionStorage;
         Prizbo.Index.LS = localStorage;
 
+        Prizbo.Index._lokiDB = new loki('Prizbo.db');
+        
         $(".pdType").click(function () {
             const _ = this;
             const showValue = $(_).data("show-value"),
