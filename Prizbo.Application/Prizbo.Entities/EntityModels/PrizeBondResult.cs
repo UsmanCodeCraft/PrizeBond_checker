@@ -25,6 +25,11 @@ namespace Prizbo.Entities
             PrizeBondRewardAmountFormatted = PrizeBondRewardAmount.ToString("C", new CultureInfo("ur-PK"));
         }
 
+        public PrizeBondResult()
+        {
+
+        }
+
         [DisplayName("Bond No.")]
         public string PrizeBondNumber { get; set; }
 
@@ -49,8 +54,5 @@ namespace Prizbo.Entities
 
         public string DrawDateFormatted { get; set; }
 
-        public int DenominationID { get; set; }
-
-        public IEnumerable<PrizeBondDrawResultsModel> PrizeBondDrawResultModels { get; set; }
     }
 }

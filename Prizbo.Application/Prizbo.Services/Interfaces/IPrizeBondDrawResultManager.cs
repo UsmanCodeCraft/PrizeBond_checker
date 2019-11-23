@@ -11,5 +11,6 @@ namespace Prizbo.Services
     public interface IPrizeBondDrawResultManager : IManager<PrizeBondDrawResultModel>
     {
         Task<PrizeBondMultiple> SearchPrizeBondAsync(int denominationID, int drawNumber, IEnumerable<string> prizeBondNumbers);
+        Task<IEnumerable<PrizeBondResult>> GetPrizeBondAsync(int denominationID, int drawNumber);
     }
 }

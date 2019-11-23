@@ -334,3 +334,6 @@ main {
     background-color: transparent;
 }
 
+.d-none-imp {
+    display: none !important;
+}

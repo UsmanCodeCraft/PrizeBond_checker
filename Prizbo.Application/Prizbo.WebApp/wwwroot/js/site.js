@@ -26,6 +26,7 @@ if (typeof Prizbo == 'undefined' || !Prizbo) var Prizbo = {};
 Prizbo.Index = {
     _prizeBondSearchURL: "/Home/SearchPrizeBond",
     _denominationSearchURL: "/Home/DenominationDraws",
+    _prizeBondResultURL: "/Home/PrizeBondResult",
     _pbMatchReaction: "./images/reactions/match.svg",
     _pbHappyReaction: "./images/reactions/happy.svg",
     _pbNotMatchReaction: "./images/reactions/sad.svg",
@@ -107,7 +108,7 @@ Prizbo.Index = {
                 var start = $("#txtSeriesStart_" + id);
                 var end = $("#txtSeriesEnd_" + id);
 
-                if (start.val() > end.val()) {
+                if (end.val() != '' && end.val() > 000000 && start.val() > end.val()) {
                     alert("series start number should be greater than series end");
                     returnObj.isValid = false;
                     return returnObj;
@@ -262,6 +263,7 @@ Prizbo.Index = {
         // Clear old subscriptions
         // Create new subscriptions
         $(".pbDrawListItem").click(function () {
+            Prizbo.Index.ResetFieldsAndResultView();
             const _ = this;
             const showValue = $(_).data("show-value"),
                 value = $(_).data("value");
@@ -416,7 +418,11 @@ Prizbo.Index = {
                 Prizbo.Index.SearchPBNumbers();
             }
             else {
-                Prizbo.Index.ClearResultSet();
+                if ($(this).val().length == 2) {
+                    Prizbo.Index.GetJSONForDominationAndDraw();
+                }
+
+               Prizbo.Index.ClearResultSet();
             }
         });
     },
@@ -434,15 +440,18 @@ Prizbo.Index = {
         switch (Prizbo.Index._searchType) {
             case Prizbo.Index._singleLang:
                 prizeBondNumbersRAW = Prizbo.Index.GetSinglePrizeBondNumber();
-                Prizbo.Index._singleArrow.remove();
+                // Prizbo.Index._singleArrow.remove();
+                Prizbo.Index._singleArrow.addClass("d-none-imp");
                 break;
             case Prizbo.Index._multipleLang:
                 prizeBondNumbersRAW = Prizbo.Index.GetMultiplePrizeBondNumbers();
-                Prizbo.Index._multipleArrow.remove();
+                // Prizbo.Index._multipleArrow.remove();
+                Prizbo.Index._multipleArrow.addClass("d-none-imp");
                 break;
             case Prizbo.Index._seriesLang:
                 prizeBondNumbersRAW = Prizbo.Index.GetSeriesPrizeBondNumbers();
-                Prizbo.Index._seriesArrow.remove();
+                // Prizbo.Index._seriesArrow.remove();
+                Prizbo.Index._seriesArrow.addClass("d-none-imp");
                 break;
         }
 
@@ -508,6 +517,7 @@ Prizbo.Index = {
                 switch (Prizbo.Index._searchType) {
                     case 'single':
                         Prizbo.Index._pbSingleNumber.addClass("input-match");
+                        Prizbo.Index._pbSingleNumber.removeClass("input-nomatch");
                         var smileyElem = Prizbo.Index._pbSingleNumber.prev();
                         smileyElem[0].src = Prizbo.Index._pbMatchReaction;
                         break;
@@ -650,7 +660,8 @@ Prizbo.Index = {
                 smileyElem[0].src = Prizbo.Index._pbHappyReaction;
             }
 
-            Prizbo.Index._singleArrow.remove();
+            // Prizbo.Index._singleArrow.remove();
+            Prizbo.Index._singleArrow.addClass("d-none-imp");
             $("#pbSingleDrawResult").empty();
         }
         else if (Prizbo.Index._searchType == 'multiple' && (event.target.className.indexOf("input-match") != -1 || event.target.className.indexOf("input-nomatch") != -1)) {
@@ -667,6 +678,41 @@ Prizbo.Index = {
         }
     },
 
+    GetJSONForDominationAndDraw: function () {
+        var pbType = $("#pbType").attr("data-value"),
+            drawNumber = $("#pbDrawsDDLItem").attr("data-value");
+        var key = pbType + '-' + drawNumber;
+
+        if (Prizbo.Index.SS.getItem(key) == null) {
+            Prizbo.Index.GetAJAXRequest(
+                Prizbo.Index._prizeBondResultURL + "?denominationID=" + pbType + "&drawNumber=" + drawNumber,
+                function (result, context) {
+                    var pbType = $("#pbType").attr("data-value"),
+                        drawNumber = $("#pbDrawsDDLItem").attr("data-value");
+                    var key = pbType + '-' + drawNumber;
+
+                    Prizbo.Index.SS.setItem(key, result)
+                    var pbSSData = JSON.parse(Prizbo.Index.SS.getItem(key));
+                    var coll = Prizbo.Index._lokiDB.addCollection(key);
+                    coll.insert(pbSSData);                    
+                },
+                function (error) {
+
+                },
+                function (xhr, status, context) {
+
+                },
+            );
+        }
+        else {
+            if (Prizbo.Index._lokiDB.getCollection(key) == null) {
+                var pbSSData = JSON.parse(Prizbo.Index.SS.getItem(key));
+                var coll = Prizbo.Index._lokiDB.addCollection(key);
+                coll.insert(pbSSData);
+            }
+        }
+    },
+
     RemoveInputForSeriesPB: function (elem) {
         $(elem).parent().remove();
     },
@@ -679,12 +725,60 @@ Prizbo.Index = {
     RemoveArrowIcon: function () {
         switch (Prizbo.Index._searchType) {
             case Prizbo.Index._multipleLang:
-                Prizbo.Index._multipleArrow.remove();
+                //Prizbo.Index._multipleArrow.remove();
+                Prizbo.Index._multipleArrow.addClass("d-none-imp");
                 break;
             case Prizbo.Index._seriesLang:
-                Prizbo.Index._seriesArrow.remove();
+                //Prizbo.Index._seriesArrow.remove();
+                Prizbo.Index._seriesArrow.addClass("d-none-imp");
                 break;
         }
+    },
+
+    ResetFieldsAndResultView() {
+        console.log("Show arrows");
+        Prizbo.Index._singleArrow.removeClass("d-none-imp");
+        Prizbo.Index._multipleArrow.removeClass("d-none-imp");
+        Prizbo.Index._seriesArrow.removeClass("d-none-imp");
+
+        console.log("Clear search data");
+        $("#pbSingleDrawResult").empty();
+        $("#pbMultipleDrawResult").empty();
+        $("#pbSeriesDrawResult").empty();
+
+
+        console.log("Clear search result");
+        Prizbo.Index._pbSingleNumber.val("");
+        Prizbo.Index._pbSingleNumber.removeClass("input-match");
+        Prizbo.Index._pbSingleNumber.removeClass("input-nomatch");
+        var smileyElem = Prizbo.Index._pbSingleNumber.prev();
+        smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+
+        $("[id^= txtMultiple_]").each(function (val, elem) {
+            var smileyElem = $(elem).prev(), id = $(elem).prop("id");
+
+            if (id != "txtMultiple_1" && id != "txtMultiple_2" && id != "txtMultiple_3") {
+                $(elem).parent().parent().parent().remove();
+            }
+            else {
+                $(elem).val("");
+                $(elem).removeClass("input-match");
+                $(elem).removeClass("input-nomatch");
+                smileyElem[0].src = Prizbo.Index._pbHappyReaction;
+            }
+        });
+
+        $("[id^= txtSeriesStart_").each(function (val, elem) {
+            var id = $(elem).prop("id");
+
+            if (id == "txtSeriesStart_1") {
+                $(elem).val("");
+                $("#txtSeriesEnd_1").val("");
+            }
+            else {
+                $(elem).parent().parent().parent().parent().remove();
+            }
+        });
     },
 
     init: function () {
@@ -722,6 +816,7 @@ Prizbo.Index = {
         Prizbo.Index._lokiDB = new loki('Prizbo.db');
         
         $(".pdType").click(function () {
+            Prizbo.Index.ResetFieldsAndResultView();
             const _ = this;
             const showValue = $(_).data("show-value"),
                 value = $(_).data("value");

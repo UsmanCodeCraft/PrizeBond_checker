@@ -42,6 +42,16 @@ namespace Prizbo.WebApp.Controllers
         }
 
         /// <summary>
+        /// Get Prize Bond Draw Result
+        /// </summary>
+        /// <param name="searchPB">Prize Bond Search Data</param>
+        /// <returns>JSON of search data</returns>
+        [HttpGet]
+        [ResponseCache(Duration = 86400, Location = ResponseCacheLocation.Any, NoStore = false, VaryByHeader = "User-Agent")]
+        public async Task<IActionResult> PrizeBondResult(int denominationID, int drawNumber) =>
+            Json(JsonConvert.SerializeObject(await PrizeBondDrawResultManager.GetPrizeBondAsync(denominationID, drawNumber)));
+
+        /// <summary>
         /// Get draw records for denominations 
         /// </summary>
         /// <param name="denominationID">Denomination ID</param>
