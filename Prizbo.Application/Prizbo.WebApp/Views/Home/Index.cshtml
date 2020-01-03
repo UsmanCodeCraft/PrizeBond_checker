@@ -70,10 +70,10 @@
                     </div>
                     <div class="tab-pane fade" id="tab-multiple">
                         <div class="row">
-                            <div class="col-12 px-md-0">
+                            <div class="col-12 px-md-0">                                
                                 <div class="row">
                                     <div id="divMultiplePB" style="display:contents">
-                                        <div class="col-6 col-md-3 col-lg-2 mb-3">
+                                        @*<div class="col-6 col-md-3 col-lg-2 mb-3">
                                             <div class="mb-3">
                                                 <div class="position-relative">
                                                     <img src="./images/reactions/happy.svg" height="25" class="position-absolute reaction-icon" id="reaction-icon" data-reaction="happy">
@@ -92,16 +92,17 @@
                                                     <input type="text" id="txtMultiple_2" maxlength="6" placeholder="000000" data-search="true" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>*@
                                         <div class="col-6 col-md-3 col-lg-2 mb-3">
                                             <div class="mb-3">
                                                 <div class="position-relative">
                                                     <img src="./images/reactions/happy.svg" height="25" class="position-absolute reaction-icon" id="reaction-icon" data-reaction="happy">
-                                                    <input type="text" id="txtMultiple_3" maxlength="6" placeholder="000000" data-search="true" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
-                                                    <button onclick="Prizbo.Index.RemoveInputForMultiplePB(this)" class="position-absolute multiple-dismiss btn">
-                                                        <img src="./images/cross.svg" width="100%">
-                                                    </button>
+                                                    <input type="text" id="txtMultiple_1" maxlength="6" placeholder="000000" data-search="true" data-multiple="true" class="form-control fs-30 pl-15 pr-15 font-caps fw-bold pbNumber">
                                                 </div>
+                                            </div>
+                                            <div class="text-center d-md-block" id="multipleArrow">
+                                                <img src="./images/arrow.svg" width="60" class="d-block mx-auto" />
+                                                <span class="text-center position-relative d-inline-block lh-3" style="top:-.25rem;right:-5.5rem;">Enter Your<br />Prize Bond Number</span>
                                             </div>
                                         </div>
                                     </div>
@@ -236,7 +237,7 @@
                                     <div class="col-4">
                                         <div class="position-absolute card-footer-right text-right">
                                             <img src="@next.City.ImageURL" height="46" />
-                                            @*<p class="m-0 text-muted fs-16 font-weight-light">                    @next.City.Name                </p>*@
+                                            @*<p class="m-0 text-muted fs-16 font-weight-light">@next.City.Name</p>*@
                                         </div>
                                     </div>
                                 </div>

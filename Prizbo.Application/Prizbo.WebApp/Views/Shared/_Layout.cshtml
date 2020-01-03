@@ -7,16 +7,9 @@
     @*    <environment include="Development">*@
     @*<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />*@
     <link rel="stylesheet" href="~/css/bootstrap.css">
-    @*</environment>
-        <environment exclude="Development">
-                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css"
-                      asp-fallback-href="~/lib/bootstrap/dist/css/bootstrap.min.css"
-                      asp-fallback-test-class="sr-only" asp-fallback-test-property="position" asp-fallback-test-value="absolute"
-                      crossorigin="anonymous"/>
-            </environment>*@
-        <link rel="stylesheet" href="~/css/style.css">
-        <link rel="shortcut icon" href="favicon.ico" />
-        <script src="~/js/utils.js"></script>
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <script src="~/js/utils.js"></script>
 </head>
 <body>
     <partial name="~/Views/Shared/_header.cshtml" optional="false" />
@@ -34,8 +27,8 @@
     </environment>
     <environment exclude="Development">
         @*<script src="https://raw.githubusercontent.com/techfort/LokiJS/master/build/lokijs.min.js"
-                asp-fallback-src="~/lib/lokijs/lokijs.min.js"
-                type="text/javascript"></script>*@
+            asp-fallback-src="~/lib/lokijs/lokijs.min.js"
+            type="text/javascript"></script>*@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js"
                 asp-fallback-src="~/lib/underscore/underscore-min.js"
                 type="text/javascript">

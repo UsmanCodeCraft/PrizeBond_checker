@@ -418,7 +418,7 @@ Prizbo.Index = {
                 Prizbo.Index.SearchPBNumbers();
             }
             else {
-                if ($(this).val().length == 2) {
+                if ($(this).val().length == 1) {
                     Prizbo.Index.GetJSONForDominationAndDraw();
                 }
 

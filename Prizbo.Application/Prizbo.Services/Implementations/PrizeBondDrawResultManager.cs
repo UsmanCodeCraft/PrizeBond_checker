@@ -4,11 +4,14 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
+
 using Prizbo.Common;
 using Prizbo.Entities;
 using Prizbo.Models;
 using Prizbo.Models.ViewModels;
 using Prizbo.Repositories;
+
+using static Prizbo.Common.Common;
 
 namespace Prizbo.Services
 {
@@ -43,8 +46,8 @@ namespace Prizbo.Services
                 };
 
                 pbResult.PrizeBondPositionFormatted = pbResult.PrizeBondPosition.OrdinalToString();
-                pbResult.DrawDateFormatted = pbResult.DrawDate.ToString("dd MMMM yyyy");
-                pbResult.PrizeBondRewardAmountFormatted = pbResult.PrizeBondRewardAmount.ToString("C", new CultureInfo("ur-PK"));
+                pbResult.DrawDateFormatted = pbResult.DrawDate.ToString(DEFAULT_DATE_FORMAT);
+                pbResult.PrizeBondRewardAmountFormatted = pbResult.PrizeBondRewardAmount.ToString("C", new CultureInfo(DEFAULT_CURRENCY_CULTURE));
                 formattedResult.Add(pbResult);
             }
 
@@ -52,6 +55,6 @@ namespace Prizbo.Services
         }        
 
         public async Task<PrizeBondMultiple> SearchPrizeBondAsync(int denominationID, int drawNumber, IEnumerable<string> prizeBondNumbers) =>
-            await PrizeBondDrawResultRepository.SearchPrizeBondAsync(denominationID, drawNumber, prizeBondNumbers);        
+            await PrizeBondDrawResultRepository.SearchPrizeBondAsync(denominationID, drawNumber, prizeBondNumbers.Where(s => !string.IsNullOrEmpty(s)));
     }
 }
