@@ -11,7 +11,8 @@ namespace PrizeBondReader
         // Default folder  
         static readonly string rootFolder = @"C:\Users\HP 450 G5\source\repos\PrizeBondReader\PrizeBondReader";
         //Default file. MAKE SURE TO CHANGE THIS LOCATION AND FILE PATH TO YOUR FILE 
-        static readonly string textFile = @"C:\Users\HP 450 G5\source\repos\PrizeBondReader\PrizeBondReader\01-10-2019-Rs-15000.txt";
+        //static readonly string textFile = @"C:\Users\HP 450 G5\source\repos\PrizeBondReader\PrizeBondReader\01-10-2019-Rs-15000.txt";
+        static readonly string textFile = @"C:\Users\win 10\Documents\Project\Prizbopk\Prizbo.TxtReaderConsoleApp\PrizeBondReader\01-10-2019-Rs-15000.txt";
 
         static void Main(string[] args)
         {
@@ -236,7 +237,7 @@ namespace PrizeBondReader
             }
 
             PrintBond(drawInformation);
-            PrizboDAL.Prizbo_AddDrawResult(drawInformation);
+            //PrizboDAL.Prizbo_AddDrawResult(drawInformation);
 
             return fileContent;
         }
@@ -299,5 +300,80 @@ namespace PrizeBondReader
 
             return isNumber;
         }
+    }
+}
+
+
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+
+namespace PrizeBondReader
+{
+    class Program
+    {
+        // Default folder  
+        static readonly string rootFolder = @"C:\Users\HP 450 G5\source\repos\PrizeBondReader\PrizeBondReader";
+
+        // Add a list to store file paths of prize bond text files
+        static readonly List<string> textFiles = new List<string>
+        {
+            @"C:\Users\win 10\Documents\Project\Prizbopk\Prizbo.TxtReaderConsoleApp\PrizeBondReader\01-10-2019-Rs-15000.txt",
+            // Add more file paths as needed
+        };
+
+        static void Main(string[] args)
+        {
+            // Iterate over each file path and process the prize bond files
+            foreach (string textFile in textFiles)
+            {
+                string fileContent = string.Empty;
+
+                var timer = new Stopwatch();
+                TimeSpan timeTaken;
+
+                timer.Start();
+                fileContent = ReadFileLineByLine(textFile); // Pass the file path to the method
+                timer.Stop();
+                timeTaken = timer.Elapsed;
+                Console.WriteLine("2.Time taken: " + timeTaken.ToString(@"m\:ss\.fff"));
+                Console.ReadKey();
+            }
+        }
+
+        // Modify the method to accept the file path as a parameter
+        public static string ReadFileLineByLine(string textFile)
+        {
+            string fileContent = string.Empty;
+            PrizeBond drawInformation = new PrizeBond();
+            bool firstWinnerRead = false, secondWinnerRead = false, thirdWinnerRead = false, isValid = false;
+            int parseValue = 0;
+
+            if (File.Exists(textFile))
+            {
+                // Read a text file line by line.
+                string[] lines = File.ReadAllLines(textFile);
+
+                foreach (string line in lines)
+                {
+                    string lineValue = line.ToLower().Trim();
+
+                    // Remaining code remains the same
+                    // Update logic to process each line of the file
+                }
+            }
+
+            // Returning fileContent is optional based on your requirements
+            return fileContent;
+        }
+
+        // The rest of the methods remain unchanged
+        // You can continue to use them to process the prize bond information
+        // and print the results as needed
     }
 }
